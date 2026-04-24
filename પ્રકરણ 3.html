@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>સામાજિક વિજ્ઞાન - પ્રકરણ ૩ ડિજિટલ લર્નિંગ</title>
+    <style>
+        :root {
+            --primary: #4e342e;
+            --secondary: #795548;
+            --accent: #f57c00;
+            --success: #2e7d32;
+            --error: #c62828;
+            --bg: #efebe9;
+        }
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            background: var(--bg); margin: 0; padding: 15px; color: #333; 
+        }
+        .container { 
+            max-width: 900px; margin: auto; background: #fff; 
+            padding: 25px; border-radius: 25px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+            border: 3px solid var(--primary);
+        }
+        .header { text-align: center; margin-bottom: 30px; background: var(--primary); color: white; padding: 20px; border-radius: 15px; }
+        .author { font-size: 1.1em; margin-top: 10px; opacity: 0.9; }
+
+        /* લર્નિંગ સેક્શન */
+        .info-card { 
+            background: #fff3e0; border-radius: 15px; padding: 20px; 
+            margin-bottom: 20px; border-left: 8px solid var(--accent);
+            position: relative; animation: slideIn 0.5s ease;
+        }
+        .audio-btn { 
+            position: absolute; right: 15px; top: 15px; 
+            background: var(--accent); color: white; border: none; 
+            border-radius: 50%; width: 45px; height: 45px; 
+            cursor: pointer; font-size: 20px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        /* ક્વિઝ સેક્શન */
+        .section-box { display: none; margin-top: 30px; animation: fadeIn 0.6s ease; }
+        .active { display: block; }
+        .question-text { font-size: 1.3em; font-weight: bold; color: #3e2723; margin-bottom: 20px; }
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        
+        button.opt-btn { 
+            padding: 15px; border: 2px solid #ddd; border-radius: 12px; 
+            background: #fff; cursor: pointer; transition: 0.3s; font-size: 1.1em;
+        }
+        button.opt-btn:hover { background: #fbe9e7; border-color: var(--accent); }
+        .correct { background: var(--success) !important; color: white; border-color: #1b5e20 !important; }
+        .wrong { background: var(--error) !important; color: white; border-color: #b71c1c !important; }
+        
+        .explanation { 
+            margin-top: 15px; padding: 15px; background: #e0f2f1; 
+            border-radius: 10px; border-left: 5px solid var(--success); display: none;
+        }
+
+        .nav-btn { 
+            margin-top: 25px; padding: 15px; background: var(--primary); 
+            color: white; border: none; border-radius: 12px; width: 100%; 
+            font-size: 1.2em; cursor: pointer; display: none;
+        }
+
+        .matching-row { display: grid; grid-template-columns: 1fr 0.2fr 1.2fr; gap: 10px; margin-bottom: 12px; align-items: center; }
+        select { padding: 10px; border-radius: 8px; border: 2px solid #ccc; width: 100%; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideIn { from { transform: translateX(-20px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2 style="margin:0;">પ્રકરણ ૩: ભૂમિસ્વરૂપો અને માનવજીવન</h2>
+        <div class="author">નિર્મિત: હીરેન શર્મા (ડબલ રાષ્ટ્રીય એવોર્ડી શિક્ષક)</div>
+    </div>
+
+    <div id="learning-section">
+        <h3 style="color:var(--primary); text-align:center;">🏔️ ભૂમિસ્વરૂપોની સમજૂતી</h3>
+        
+        <div class="info-card" id="info1">
+            <button class="audio-btn" onclick="speak('info1')">🔊</button>
+            <h4 style="margin:0 0 10px 0; color:var(--primary);">૧. પર્વતો અને ઉચ્ચપ્રદેશો</h4>
+            <p>સમુદ્રની સપાટીથી ૯૦૦ મીટરથી વધુ ઊંચાઈ ધરાવતા અને સાંકડા શિખરોવાળા ભાગને પર્વત કહે છે. જ્યારે સમુદ્રની સપાટીથી ૧૮૦ મીટરથી વધુ ઊંચો અને ઉપરથી ટેબલ જેવો સપાટ ભાગ ઉચ્ચપ્રદેશ કહેવાય છે.</p>
+        </div>
+
+        <div class="info-card" id="info2">
+            <button class="audio-btn" onclick="speak('info2')">🔊</button>
+            <h4 style="margin:0 0 10px 0; color:var(--primary);">૨. મેદાનો અને માનવજીવન</h4>
+            <p>સમુદ્રની સપાટીથી ૧૮૦ મીટરથી ઓછી ઊંચાઈ ધરાવતા સપાટ ભાગને મેદાન કહે છે. મેદાનોમાં ખેતી, ઉદ્યોગો અને પરિવહનનો વિકાસ વધુ થાય છે, તેથી ત્યાં વસ્તી વધુ જોવા મળે છે.</p>
+        </div>
+
+        <div class="info-card" id="info3">
+            <button class="audio-btn" onclick="speak('info3')">🔊</button>
+            <h4 style="margin:0 0 10px 0; color:var(--primary);">૩. ટાપુ અને દ્વીપકલ્પ</h4>
+            <p>જે ભૂમિભાગ ચારે બાજુથી પાણીથી ઘેરાયેલો હોય તેને ટાપુ કહે છે (જેમ કે આંદામાન-નિકોબાર). જેની ત્રણ બાજુ પાણી અને એક બાજુ જમીન હોય તેને દ્વીપકલ્પ કહે છે (જેમ કે સૌરાષ્ટ્ર).</p>
+        </div>
+
+        <button id="start-btn" class="nav-btn" style="display:block; background:var(--success);" onclick="startQuiz()">ચાલો, ક્વિઝ શરૂ કરીએ! 🚀</button>
+    </div>
+
+    <div id="mcq-section" class="section-box">
+        <h3 style="color:var(--primary);">વિભાગ 1: MCQ ક્વિઝ (<span id="mcq-count">1</span>/25)</h3>
+        <div class="question-text" id="q-text"></div>
+        <div class="options-grid" id="q-options"></div>
+        <div class="explanation" id="q-exp"></div>
+        <button id="next-mcq" class="nav-btn" onclick="nextQuestion()">આગળ વધો</button>
+    </div>
+
+    <div id="blank-section" class="section-box">
+        <h3 style="color:var(--primary);">વિભાગ 2: ખાલી જગ્યા પૂરો (<span id="blank-count">1</span>/10)</h3>
+        <div class="question-text" id="b-text"></div>
+        <div class="options-grid" id="b-options"></div>
+        <div class="explanation" id="b-exp"></div>
+        <button id="next-blank" class="nav-btn" onclick="nextBlank()">આગળ વધો</button>
+    </div>
+
+    <div id="match-section" class="section-box">
+        <h3 style="color:var(--primary);">વિભાગ 3: યોગ્ય જોડકાં જોડો</h3>
+        <div id="matching-list"></div>
+        <button id="finish-btn" class="nav-btn" onclick="showResult()" style="display:block;">રિઝલ્ટ જુઓ 🏁</button>
+    </div>
+
+    <div id="result-section" class="section-box" style="text-align:center;">
+        <h2 style="color:var(--success);">અભિનંદન!</h2>
+        <div style="font-size:3.5em; font-weight:bold; color:var(--primary);" id="final-score">0</div>
+        <p>વવડી પ્રાથમિક શાળાનું ગૌરવ!</p>
+        <button class="nav-btn" style="display:block;" onclick="location.reload()">ફરીથી શીખો</button>
+    </div>
+</div>
+
+<script>
+    function speak(id) {
+        const text = document.getElementById(id).querySelector('p').innerText;
+        const speech = new SpeechSynthesisUtterance(text);
+        speech.lang = 'gu-IN';
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(speech);
+    }
+
+    const mcqs = [
+        { q: "સમુદ્રની સપાટીથી આશરે ૯૦૦ મીટરથી વધુ ઊંચાઈ ધરાવતા ભાગને શું કહે છે?", o: ["મેદાન", "પર્વત", "ઉચ્ચપ્રદેશ", "ખાડી"], a: 1, e: "૯૦૦ મીટરથી વધુ ઊંચાઈ એટલે પર્વત." },
+        { q: "ભારતનો સાતપુડા કેવા પ્રકારનો પર્વત છે?", o: ["ગેડ પર્વત", "ખંડ પર્વત", "જ્વાળામુખી", "અવશિષ્ટ"], a: 1, e: "સાતપુડા એ ખંડ પર્વત છે." },
+        { q: "ચારે બાજુથી પર્વતમાળાઓથી ઘેરાયેલ ઉચ્ચપ્રદેશને શું કહે છે?", o: ["આંતરપર્વતીય", "પર્વતપ્રાંતિય", "ખંડીય", "સપાટ"], a: 0, e: "તેને આંતરપર્વતીય ઉચ્ચપ્રદેશ કહે છે." },
+        { q: "સરેરાશ ૧૮૦ મીટરથી ઓછી ઊંચાઈ ધરાવતા સપાટ ભાગને શું કહે છે?", o: ["પર્વત", "મેદાન", "ઉચ્ચપ્રદેશ", "ટાપુ"], a: 1, e: "૧૮૦ મીટરથી ઓછી ઊંચાઈ એટલે મેદાન." },
+        { q: "વિશ્વનો સૌથી ઊંચો પર્વત કયો છે?", o: ["એન્ડીઝ", "રોકીઝ", "હિમાલય", "આલ્પ્સ"], a: 2, e: "હિમાલય વિશ્વનો સૌથી ઊંચો પર્વત છે." },
+        { q: "ગિરનાર એ કેવા પ્રકારનો પર્વત છે?", o: ["ગેડ પર્વત", "ખંડ પર્વત", "જ્વાળામુખી પર્વત", "અવશિષ્ટ"], a: 2, e: "ગિરનાર જ્વાળામુખી પર્વત છે." },
+        { q: "નીચેનામાંથી કયો દેશ દ્વીપકલ્પ છે?", o: ["શ્રીલંકા", "ભારત", "જાપાન", "ન્યુઝીલેન્ડ"], a: 1, e: "ભારતની ત્રણ બાજુ પાણી હોવાથી તે દ્વીપકલ્પ છે." },
+        { q: "નદીના મુખ પાસે રચાતા ત્રિકોણ આકારના ફળદ્રુપ પ્રદેશને શું કહે છે?", o: ["ડેલ્ટા (મુખત્રિકોણ)", "ટાપુ", "ખાડી", "કોતર"], a: 0, e: "તેને ડેલ્ટા અથવા મુખત્રિકોણ પ્રદેશ કહે છે." },
+        { q: "કયા ભૂમિસ્વરૂપને 'ટેબલ લેન્ડ' (Table land) પણ કહેવાય છે?", o: ["પર્વત", "મેદાન", "ઉચ્ચપ્રદેશ", "રણ"], a: 2, e: "ઉચ્ચપ્રદેશ ઉપરથી સપાટ હોવાથી તેને ટેબલ લેન્ડ કહે છે." },
+        { q: "ગ્રીનલેન્ડ એ શું છે?", o: ["ખંડ", "ટાપુ", "સરોવર", "પર્વત"], a: 1, e: "ગ્રીનલેન્ડ એ વિશ્વનો સૌથી મોટો ટાપુ છે." },
+        { q: "ખેતી માટે સૌથી વધુ અનુકૂળ ભૂમિસ્વરૂપ કયું છે?", o: ["પર્વત", "ઉચ્ચપ્રદેશ", "મેદાન", "ટાપુ"], a: 2, e: "મેદાનની જમીન ફળદ્રુપ અને સપાટ હોય છે." },
+        { q: "સૌરાષ્ટ્ર એ કયા પ્રકારનું ભૂમિસ્વરૂપ છે?", o: ["ટાપુ", "દ્વીપકલ્પ", "મેદાન", "ઉચ્ચપ્રદેશ"], a: 1, e: "સૌરાષ્ટ્રની ત્રણ બાજુ પાણી છે." },
+        { q: "પર્વતના શિખરો કેવા હોય છે?", o: ["સપાટ", "ગોળ", "સાંકડા અને અણીદાર", "પહોળા"], a: 2, e: "પર્વતો સાંકડા શિખરો ધરાવે છે." },
+        { q: "વિશ્વની વસ્તીના મોટાભાગના લોકો ક્યાં વસવાટ કરે છે?", o: ["પર્વતોમાં", "રણમાં", "મેદાનોમાં", "જંગલોમાં"], a: 2, e: "અનુકૂળતાને કારણે મેદાનોમાં વસ્તી વધુ હોય છે." },
+        { q: "કયા પર્વતમાંથી હિમનદીઓ નીકળે છે?", o: ["અવશિષ્ટ", "ખંડ", "ગેડ પર્વત (હિમાલય)", "જ્વાળામુખી"], a: 2, e: "હિમાલય જેવા ઊંચા પર્વતોમાંથી હિમનદીઓ નીકળે છે." },
+        { q: "બે જળક્ષેત્રોને જોડતી સાંકડી પટ્ટીને શું કહે છે?", o: ["સંયોગીભૂમિ", "સમુદ્રધુની", "ખાડી", "ટાપુ"], a: 1, e: "તેને સમુદ્રધુની (Strait) કહે છે." },
+        { q: "પૃથ્વીના પેટાળમાં થતા હલનચલનને કારણે કયા પર્વત રચાય છે?", o: ["ગેડ પર્વત", "ખંડ પર્વત", "જ્વાળામુખી", "તમામ"], a: 3, e: "તમામ પર્વતો પેટાળના હલનચલનથી જ બને છે." },
+        { q: "કયા ભૂમિસ્વરૂપમાં ખનિજો મોટા પ્રમાણમાં મળી આવે છે?", o: ["મેદાન", "ઉચ્ચપ્રદેશ", "પર્વત", "ટાપુ"], a: 1, e: "ઉચ્ચપ્રદેશો ખનિજોનો ભંડાર ગણાય છે." },
+        { q: "ગંગા-યમુનાનું મેદાન કયા દેશમાં છે?", o: ["ચીન", "ભારત", "પાકિસ્તાન", "બાંગ્લાદેશ"], a: 1, e: "ભારતના ઉત્તર ભાગમાં." },
+        { q: "જ્વાળામુખી વિસ્ફોટથી બનેલો પર્વત કયો છે?", o: ["પાવાગઢ", "હિમાલય", "નીલગિરિ", "અરવલ્લી"], a: 0, e: "પાવાગઢ અને ગિરનાર જ્વાળામુખી પર્વતો છે." },
+        { q: "દરેક બાજુથી જમીનથી ઘેરાયેલા જળક્ષેત્રને શું કહે છે?", o: ["ખાડી", "સરોવર", "સમુદ્ર", "નદી"], a: 1, e: "તેને સરોવર કહેવામાં આવે છે." },
+        { q: "કયા પર્વતો ઘસાઈને નીચા બનેલા હોય છે?", o: ["ગેડ", "ખંડ", "અવશિષ્ટ", "જ્વાળામુખી"], a: 2, e: "અવશિષ્ટ પર્વતો ઘસારાને કારણે બને છે." },
+        { q: "ખેતી માટે સૌથી નકામું ભૂમિસ્વરૂપ કયું છે?", o: ["મેદાન", "ઉચ્ચપ્રદેશ", "રણ", "ડેલ્ટા"], a: 2, e: "રણમાં પાણીની અછતને લીધે ખેતી મુશ્કેલ છે." },
+        { q: "પૃથ્વી સપાટી પર જમીનના આકારોને શું કહેવાય છે?", o: ["આવરણો", "ભૂમિસ્વરૂપો", "પર્યાવરણ", "ગોળાર્ધ"], a: 1, e: "પર્વત, મેદાન વગેરેને ભૂમિસ્વરૂપો કહે છે." },
+        { q: "ભારતની પશ્ચિમે કયો સાગર આવેલો છે?", o: ["બંગાળની ખાડી", "હિંદ મહાસાગર", "અરબ સાગર", "પેસિફિક"], a: 2, e: "ગુજરાત અને મહારાષ્ટ્રની પશ્ચિમે અરબ સાગર છે." }
+    ];
+
+    const blanks = [
+        { q: "ભારતનો હિમાલય ________ પર્વત છે.", o: ["ગેડ", "ખંડ"], a: 0, e: "હિમાલય અને આલ્પ્સ ગેડ પર્વત છે." },
+        { q: "ચારે બાજુથી પાણીથી ઘેરાયેલા જમીન ભાગને ________ કહે છે.", o: ["ટાપુ", "દ્વીપકલ્પ"], a: 0, e: "તેને ટાપુ (Island) કહે છે." },
+        { q: "ઉચ્ચપ્રદેશની ઊંચાઈ આશરે ________ મીટરથી વધુ હોય છે.", o: ["૧૮૦", "૯૦૦"], a: 0, e: "૧૮૦ મીટરથી વધુ." },
+        { q: "સૌરાષ્ટ્રની ત્રણ બાજુ પાણી હોવાથી તે ________ કહેવાય છે.", o: ["દ્વીપકલ્પ", "ટાપુ"], a: 0, e: "તે દ્વીપકલ્પ છે." },
+        { q: "ગિરનાર ________ પર્વતનું ઉદાહરણ છે.", o: ["ખંડ", "જ્વાળામુખી"], a: 1, e: "ગુજરાતનો ગિરનાર જ્વાળામુખી પર્વત છે." },
+        { q: "________ માં ખનિજો વધુ પ્રમાણમાં મળે છે.", o: ["ઉચ્ચપ્રદેશ", "મેદાન"], a: 0, e: "ઉચ્ચપ્રદેશોમાં લોખંડ, મેંગેનીઝ મળે છે." },
+        { q: "સમુદ્રની સપાટીથી ૧૮૦ મીટરથી નીચા ભાગને ________ કહે છે.", o: ["પર્વત", "મેદાન"], a: 1, e: "તે મેદાન કહેવાય છે." },
+        { q: "ત્રણ બાજુ જમીન અને એક બાજુ પાણી હોય તેવા ભાગને ________ કહે છે.", o: ["ખાડી", "ટાપુ"], a: 0, e: "તેને ખાડી (Bay) કહે છે." },
+        { q: "વિશ્વનો સૌથી મોટો ટાપુ ________ છે.", o: ["ગ્રીનલેન્ડ", "શ્રીલંકા"], a: 0, e: "ગ્રીનલેન્ડ વિશ્વનો મોટો ટાપુ છે." },
+        { q: "આંદામાન અને નિકોબાર ________ છે.", o: ["ટાપુઓ", "પર્વતો"], a: 0, e: "તે ભારતની બંગાળની ખાડીમાં આવેલા ટાપુઓ છે." }
+    ];
+
+    const matchings = [
+        { l: "હિમાલય", c: "ગેડ પર્વત", o: ["ગેડ પર્વત", "જ્વાળામુખી", "મેદાન"] },
+        { l: "ગિરનાર", c: "જ્વાળામુખી પર્વત", o: ["ખંડ પર્વત", "જ્વાળામુખી પર્વત", "ટાપુ"] },
+        { l: "ગંગાનું મેદાન", c: "ભારત", o: ["ભારત", "ચીન", "યુરોપ"] },
+        { l: "આંદામાન-નિકોબાર", c: "ટાપુ", o: ["ટાપુ", "દ્વીપકલ્પ", "પર્વત"] }
+    ];
+
+    let currentIdx = 0;
+    let score = 0;
+
+    function startQuiz() {
+        document.getElementById('learning-section').style.display = 'none';
+        document.getElementById('mcq-section').classList.add('active');
+        loadMCQ();
+    }
+
+    function loadMCQ() {
+        const data = mcqs[currentIdx];
+        document.getElementById('mcq-count').innerText = currentIdx + 1;
+        document.getElementById('q-text').innerText = data.q;
+        document.getElementById('q-exp').style.display = 'none';
+        document.getElementById('next-mcq').style.display = 'none';
+        const optGrid = document.getElementById('q-options');
+        optGrid.innerHTML = '';
+        data.o.forEach((opt, i) => {
+            const b = document.createElement('button');
+            b.className = 'opt-btn';
+            b.innerText = opt;
+            b.onclick = () => {
+                const btns = optGrid.querySelectorAll('button');
+                btns.forEach(btn => btn.disabled = true);
+                if(i === data.a) { score++; b.classList.add('correct'); }
+                else { b.classList.add('wrong'); btns[data.a].classList.add('correct');
+                       document.getElementById('q-exp').innerHTML = "<b>સમજૂતી:</b> "+data.e;
+                       document.getElementById('q-exp').style.display = 'block'; }
+                document.getElementById('next-mcq').style.display = 'block';
+            };
+            optGrid.appendChild(b);
+        });
+    }
+
+    function nextQuestion() {
+        currentIdx++;
+        if(currentIdx < mcqs.length) loadMCQ();
+        else { currentIdx = 0; document.getElementById('mcq-section').classList.remove('active'); 
+               document.getElementById('blank-section').classList.add('active'); loadBlank(); }
+    }
+
+    function loadBlank() {
+        const data = blanks[currentIdx];
+        document.getElementById('blank-count').innerText = currentIdx + 1;
+        document.getElementById('b-text').innerText = data.q;
+        document.getElementById('b-exp').style.display = 'none';
+        document.getElementById('next-blank').style.display = 'none';
+        const optGrid = document.getElementById('b-options');
+        optGrid.innerHTML = '';
+        data.o.forEach((opt, i) => {
+            const b = document.createElement('button');
+            b.className = 'opt-btn';
+            b.innerText = opt;
+            b.onclick = () => {
+                const btns = optGrid.querySelectorAll('button');
+                btns.forEach(btn => btn.disabled = true);
+                if(i === data.a) { score++; b.classList.add('correct'); }
+                else { b.classList.add('wrong'); btns[data.a].classList.add('correct');
+                       document.getElementById('b-exp').innerHTML = "<b>સમજૂતી:</b> "+data.e;
+                       document.getElementById('b-exp').style.display = 'block'; }
+                document.getElementById('next-blank').style.display = 'block';
+            };
+            optGrid.appendChild(b);
+        });
+    }
+
+    function nextBlank() {
+        currentIdx++;
+        if(currentIdx < blanks.length) loadBlank();
+        else { document.getElementById('blank-section').classList.remove('active'); 
+               document.getElementById('match-section').classList.add('active'); loadMatch(); }
+    }
+
+    function loadMatch() {
+        const list = document.getElementById('matching-list');
+        matchings.forEach((m, i) => {
+            const row = document.createElement('div');
+            row.className = 'matching-row';
+            row.innerHTML = `<span>${m.l}</span><span>→</span><select id="m-${i}">
+                <option value="">પસંદ કરો</option>${m.o.map(o => `<option value="${o}">${o}</option>`).join('')}
+            </select>`;
+            list.appendChild(row);
+        });
+    }
+
+    function showResult() {
+        matchings.forEach((m, i) => { if(document.getElementById(`m-${i}`).value === m.c) score++; });
+        document.getElementById('match-section').classList.remove('active');
+        document.getElementById('result-section').classList.add('active');
+        document.getElementById('final-score').innerText = score + "/39";
+    }
+</script>
+
+</body>
+</html>

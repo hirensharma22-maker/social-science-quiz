@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>સામાજિક વિજ્ઞાન - પ્રકરણ ૨ ડિજિટલ ક્વિઝ</title>
+    <style>
+        :root {
+            --primary: #1a237e;
+            --secondary: #00bcd4;
+            --accent: #ff5722;
+            --success: #388e3c;
+            --error: #d32f2f;
+            --bg: #e0f7fa;
+        }
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            background: var(--bg); margin: 0; padding: 15px; color: #333; 
+        }
+        .container { 
+            max-width: 900px; margin: auto; background: #fff; 
+            padding: 25px; border-radius: 25px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+            border: 3px solid var(--primary);
+        }
+        .header { text-align: center; margin-bottom: 30px; background: var(--primary); color: white; padding: 20px; border-radius: 15px; }
+        .author { font-size: 1.1em; margin-top: 10px; opacity: 0.9; }
+
+        /* લર્નિંગ સેક્શન */
+        .info-card { 
+            background: #e1f5fe; border-radius: 15px; padding: 20px; 
+            margin-bottom: 20px; border-left: 8px solid var(--secondary);
+            position: relative; animation: slideIn 0.5s ease;
+        }
+        .audio-btn { 
+            position: absolute; right: 15px; top: 15px; 
+            background: var(--secondary); color: white; border: none; 
+            border-radius: 50%; width: 45px; height: 45px; 
+            cursor: pointer; font-size: 20px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        /* ક્વિઝ સેક્શન */
+        .section-box { display: none; margin-top: 30px; animation: fadeIn 0.6s ease; }
+        .active { display: block; }
+        .question-text { font-size: 1.3em; font-weight: bold; color: #1a237e; margin-bottom: 20px; }
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        
+        button.opt-btn { 
+            padding: 15px; border: 2px solid #ddd; border-radius: 12px; 
+            background: #fff; cursor: pointer; transition: 0.3s; font-size: 1.1em;
+        }
+        button.opt-btn:hover { background: #e0f2f1; border-color: var(--secondary); }
+        .correct { background: var(--success) !important; color: white; border-color: #1b5e20 !important; }
+        .wrong { background: var(--error) !important; color: white; border-color: #b71c1c !important; }
+        
+        .explanation { 
+            margin-top: 15px; padding: 15px; background: #fff9c4; 
+            border-radius: 10px; border-left: 5px solid #fbc02d; display: none;
+        }
+
+        .nav-btn { 
+            margin-top: 25px; padding: 15px; background: var(--primary); 
+            color: white; border: none; border-radius: 12px; width: 100%; 
+            font-size: 1.2em; cursor: pointer; display: none;
+        }
+
+        .matching-row { display: grid; grid-template-columns: 1fr 0.2fr 1.2fr; gap: 10px; margin-bottom: 12px; align-items: center; }
+        select { padding: 10px; border-radius: 8px; border: 2px solid #ccc; width: 100%; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideIn { from { transform: translateX(-20px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2 style="margin:0;">પ્રકરણ ૨: પૃથ્વીના મુખ્ય આવરણો (ખંડો અને મહાસાગરો)</h2>
+        <div class="author">નિર્મિત: હીરેન શર્મા (ડબલ રાષ્ટ્રીય એવોર્ડી શિક્ષક)</div>
+    </div>
+
+    <div id="learning-section">
+        <h3 style="color:var(--primary); text-align:center;">🌍 પાઠનો સારાંશ અને સમજૂતી</h3>
+        
+        <div class="info-card" id="info1">
+            <button class="audio-btn" onclick="speak('info1')">🔊</button>
+            <h4 style="margin:0 0 10px 0; color:var(--primary);">૧. પૃથ્વીના ખંડો</h4>
+            <p>પૃથ્વી પર કુલ ૭ ખંડો આવેલા છે: એશિયા, આફ્રિકા, ઉત્તર અમેરિકા, દક્ષિણ અમેરિકા, એન્ટાર્કટિકા, યુરોપ અને ઓસ્ટ્રેલિયા. એશિયા સૌથી મોટો ખંડ છે, જ્યારે ઓસ્ટ્રેલિયા સૌથી નાનો ખંડ છે.</p>
+        </div>
+
+        <div class="info-card" id="info2">
+            <button class="audio-btn" onclick="speak('info2')">🔊</button>
+            <h4 style="margin:0 0 10px 0; color:var(--primary);">૨. પૃથ્વીના મહાસાગરો</h4>
+            <p>પૃથ્વી પર ૪ મુખ્ય મહાસાગરો છે: પેસિફિક, એટલાન્ટિક, હિંદ અને આર્કટિક મહાસાગર. પેસિફિક સૌથી મોટો અને ઊંડો મહાસાગર છે. પૃથ્વીની સપાટીનો આશરે ૭૧% ભાગ પાણીથી ઘેરાયેલો છે.</p>
+        </div>
+
+        <div class="info-card" id="info3">
+            <button class="audio-btn" onclick="speak('info3')">🔊</button>
+            <h4 style="margin:0 0 10px 0; color:var(--primary);">૩. જલાવરણ અને મૃદાવરણ</h4>
+            <p>પૃથ્વીના જે ભાગ પર આપણે રહીએ છીએ તેને મૃદાવરણ કહે છે. પૃથ્વી પરના પાણીના આવરણને જલાવરણ કહે છે. મહાસાગરોના તળિયે પણ વિશાળ પર્વતમાળાઓ અને ઊંડી ખાઈઓ આવેલી હોય છે.</p>
+        </div>
+
+        <button id="start-btn" class="nav-btn" style="display:block; background:#2e7d32;" onclick="startQuiz()">ચાલો, ક્વિઝ શરૂ કરીએ! 🚀</button>
+    </div>
+
+    <div id="mcq-section" class="section-box">
+        <h3 style="color:var(--primary);">વિભાગ 1: MCQ ક્વિઝ (<span id="mcq-count">1</span>/25)</h3>
+        <div class="question-text" id="q-text"></div>
+        <div class="options-grid" id="q-options"></div>
+        <div class="explanation" id="q-exp"></div>
+        <button id="next-mcq" class="nav-btn" onclick="nextQuestion()">આગળ વધો</button>
+    </div>
+
+    <div id="blank-section" class="section-box">
+        <h3 style="color:var(--primary);">વિભાગ 2: ખાલી જગ્યા પૂરો (<span id="blank-count">1</span>/10)</h3>
+        <div class="question-text" id="b-text"></div>
+        <div class="options-grid" id="b-options"></div>
+        <div class="explanation" id="b-exp"></div>
+        <button id="next-blank" class="nav-btn" onclick="nextBlank()">આગળ વધો</button>
+    </div>
+
+    <div id="match-section" class="section-box">
+        <h3 style="color:var(--primary);">વિભાગ 3: યોગ્ય જોડકાં જોડો</h3>
+        <div id="matching-list"></div>
+        <button id="finish-btn" class="nav-btn" onclick="showResult()" style="display:block;">પરિણામ જુઓ 🏁</button>
+    </div>
+
+    <div id="result-section" class="section-box" style="text-align:center;">
+        <h2 style="color:var(--success);">શાનદાર પ્રદર્શન!</h2>
+        <div style="font-size:3.5em; font-weight:bold; color:var(--primary);" id="final-score">0</div>
+        <p>વવડી પ્રાથમિક શાળાના તેજસ્વી વિદ્યાર્થી!</p>
+        <button class="nav-btn" style="display:block;" onclick="location.reload()">ફરીથી શીખો</button>
+    </div>
+</div>
+
+<script>
+    function speak(id) {
+        const text = document.getElementById(id).querySelector('p').innerText;
+        const speech = new SpeechSynthesisUtterance(text);
+        speech.lang = 'gu-IN';
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(speech);
+    }
+
+    const mcqs = [
+        { q: "પૃથ્વી પર કુલ કેટલા ખંડો આવેલા છે?", o: ["૫", "૬", "૭", "૮"], a: 2, e: "પૃથ્વી પર મુખ્ય ૭ ખંડો છે." },
+        { q: "વિશ્વનો સૌથી મોટો ખંડ કયો છે?", o: ["આફ્રિકા", "એશિયા", "યુરોપ", "ઓસ્ટ્રેલિયા"], a: 1, e: "એશિયા વિસ્તારમાં સૌથી મોટો ખંડ છે." },
+        { q: "પૃથ્વીની સપાટી પર આશરે કેટલા ટકા પાણી છે?", o: ["૨૯%", "૫૦%", "૭૧%", "૯૦%"], a: 2, e: "૭૧% ભાગ જલાવરણ રોકે છે." },
+        { q: "સૌથી મોટો અને ઊંડો મહાસાગર કયો છે?", o: ["હિંદ", "એટલાન્ટિક", "પેસિફિક", "આર્કટિક"], a: 2, e: "પેસિફિક મહાસાગર સૌથી વિશાળ છે." },
+        { q: "કયા ખંડને 'સફેદ ખંડ' તરીકે ઓળખવામાં આવે છે?", o: ["યુરોપ", "એશિયા", "એન્ટાર્કટિકા", "આફ્રિકા"], a: 2, e: "બરફથી છવાયેલો હોવાથી એન્ટાર્કટિકાને સફેદ ખંડ કહે છે." },
+        { q: "વિશ્વનો સૌથી નાનો ખંડ કયો છે?", o: ["યુરોપ", "ઓસ્ટ્રેલિયા", "દક્ષિણ અમેરિકા", "આફ્રિકા"], a: 1, e: "ઓસ્ટ્રેલિયા સૌથી નાનો ખંડ છે." },
+        { q: "કયો મહાસાગર અંગ્રેજી અક્ષર 'S' જેવો આકાર ધરાવે છે?", o: ["પેસિફિક", "એટલાન્ટિક", "હિંદ", "આર્કટિક"], a: 1, e: "એટલાન્ટિક મહાસાગરનો આકાર S જેવો છે." },
+        { q: "ભારત દેશ કયા ખંડમાં આવેલો છે?", o: ["યુરોપ", "એશિયા", "આફ્રિકા", "ઓસ્ટ્રેલિયા"], a: 1, e: "ભારત દક્ષિણ એશિયામાં આવેલો દેશ છે." },
+        { q: "કયા ખંડમાંથી કર્કવૃત્ત, વિષુવવૃત્ત અને મકરવૃત્ત ત્રણેય પસાર થાય છે?", o: ["એશિયા", "આફ્રિકા", "ઉત્તર અમેરિકા", "યુરોપ"], a: 1, e: "આફ્રિકા એકમાત્ર એવો ખંડ છે." },
+        { q: "વિશ્વની સૌથી લાંબી નદી નાઈલ કયા ખંડમાં છે?", o: ["એશિયા", "આફ્રિકા", "દક્ષિણ અમેરિકા", "યુરોપ"], a: 1, e: "નાઈલ નદી આફ્રિકા ખંડમાં વહે છે." },
+        { q: "પૃથ્વીના ઉપરના નક્કર પડને શું કહેવામાં આવે છે?", o: ["જલાવરણ", "મૃદાવરણ", "વાતાવરણ", "જીવાવરણ"], a: 1, e: "માટીના બનેલા પડને મૃદાવરણ કહે છે." },
+        { q: "દક્ષિણ ધ્રુવ પર આવેલો ખંડ કયો છે?", o: ["ઓસ્ટ્રેલિયા", "એન્ટાર્કટિકા", "આફ્રિકા", "યુરોપ"], a: 1, e: "એન્ટાર્કટિકા દક્ષિણ ધ્રુવ પર સ્થિત છે." },
+        { q: "કયો મહાસાગર એક દેશના નામ પરથી રાખવામાં આવ્યો છે?", o: ["પેસિફિક", "એટલાન્ટિક", "હિંદ", "આર્કટિક"], a: 2, e: "હિંદ મહાસાગર (ભારત/હિંદુસ્તાન)." },
+        { q: "સૌથી વધુ વસ્તી ધરાવતો ખંડ કયો છે?", o: ["આફ્રિકા", "યુરોપ", "એશિયા", "ઉત્તર અમેરિકા"], a: 2, e: "એશિયામાં વિશ્વની સૌથી વધુ વસ્તી છે." },
+        { q: "મારિયાના ટ્રેન્ચ (ખાઈ) કયા મહાસાગરમાં આવેલી છે?", o: ["હિંદ", "પેસિફિક", "એટલાન્ટિક", "આર્કટિક"], a: 1, e: "તે પેસિફિક મહાસાગરની સૌથી ઊંડી ખાઈ છે." },
+        { q: "કયો ખંડ પૃથ્વીના 'દ્વીપકલ્પ' તરીકે ઓળખાય છે?", o: ["એશિયા", "યુરોપ", "આફ્રિકા", "એન્ટાર્કટિકા"], a: 1, e: "યુરોપ ત્રણ બાજુએથી પાણીથી ઘેરાયેલું છે." },
+        { q: "ઉત્તર અમેરિકા અને દક્ષિણ અમેરિકાને જોડતી નહેર કઈ છે?", o: ["સુએઝ", "પનામા", "ગ્રાન્ડ કેનાલ", "શારદા"], a: 1, e: "પનામા નહેર બંને ખંડોને જોડે છે." },
+        { q: "કયો મહાસાગર સૌથી નાનો છે?", o: ["હિંદ", "પેસિફિક", "આર્કટિક", "એટલાન્ટિક"], a: 2, e: "આર્કટિક મહાસાગર સૌથી નાનો છે." },
+        { q: "પૃથ્વી પરના ૨૯% ભાગમાં શું આવેલું છે?", o: ["પાણી", "જમીન (ખંડો)", "બરફ", "જંગલો"], a: 1, e: "પૃથ્વીની સપાટીના ૨૯% ભાગમાં જમીન છે." },
+        { q: "કિવી પક્ષી કયા ખંડમાં જોવા મળે છે?", o: ["એશિયા", "ઓસ્ટ્રેલિયા", "આફ્રિકા", "યુરોપ"], a: 1, e: "ઓસ્ટ્રેલિયા અને ન્યુઝીલેન્ડ વિસ્તારમાં." },
+        { q: "હિમાલય પર્વતમાળા કયા ખંડમાં છે?", o: ["યુરોપ", "એશિયા", "આફ્રિકા", "ઉત્તર અમેરિકા"], a: 1, e: "હિમાલય એશિયામાં આવેલો છે." },
+        { q: "વિશ્વનું સૌથી મોટું રણ 'સહારા' કયા ખંડમાં છે?", o: ["એશિયા", "આફ્રિકા", "ઓસ્ટ્રેલિયા", "દક્ષિણ અમેરિકા"], a: 1, e: "સહારા આફ્રિકા ખંડમાં આવેલું છે." },
+        { q: "કયા ખંડને 'અંધારિયો ખંડ' કહેવામાં આવતો હતો?", o: ["યુરોપ", "એશિયા", "આફ્રિકા", "એન્ટાર્કટિકા"], a: 2, e: "ભૂતકાળમાં અજાણ હોવાને કારણે આફ્રિકાને આ નામ મળ્યું હતું." },
+        { q: "સૌથી ઓછી વસ્તી ધરાવતો ખંડ કયો છે?", o: ["ઓસ્ટ્રેલિયા", "એન્ટાર્કટિકા", "યુરોપ", "એશિયા"], a: 1, e: "એન્ટાર્કટિકા પર કાયમી વસ્તી નથી." },
+        { q: "કંગારૂ કયા ખંડનું પ્રાણી છે?", o: ["એશિયા", "આફ્રિકા", "ઓસ્ટ્રેલિયા", "યુરોપ"], a: 2, e: "કંગારૂ ઓસ્ટ્રેલિયામાં જોવા મળે છે." }
+    ];
+
+    const blanks = [
+        { q: "પૃથ્વી પર કુલ ________ મહાસાગરો આવેલા છે.", o: ["૪", "૭"], a: 0, e: "૪ મુખ્ય મહાસાગરો છે." },
+        { q: "________ ખંડમાં ભારત દેશ આવેલો છે.", o: ["યુરોપ", "એશિયા"], a: 1, e: "એશિયા ખંડમાં." },
+        { q: "પૃથ્વી પરનો સૌથી મોટો મહાસાગર ________ છે.", o: ["પેસિફિક", "હિંદ"], a: 0, e: "પેસિફિક મહાસાગર." },
+        { q: "બરફથી છવાયેલો ખંડ ________ છે.", o: ["એન્ટાર્કટિકા", "ઓસ્ટ્રેલિયા"], a: 0, e: "એન્ટાર્કટિકા." },
+        { q: "વિશ્વનો સૌથી મોટો ખંડ ________ છે.", o: ["એશિયા", "આફ્રિકા"], a: 0, e: "એશિયા." },
+        { q: "સૌથી નાનો મહાસાગર ________ છે.", o: ["આર્કટિક", "એટલાન્ટિક"], a: 0, e: "આર્કટિક." },
+        { q: "________ ખંડને 'દ્વીપ ખંડ' પણ કહે છે.", o: ["ઓસ્ટ્રેલિયા", "યુરોપ"], a: 0, e: "ઓસ્ટ્રેલિયા ચારે બાજુ પાણીથી ઘેરાયેલો છે." },
+        { q: "પૃથ્વી પર જમીનનો ભાગ ________ ટકા છે.", o: ["૭૧", "૨૯"], a: 1, e: "૨૯% જમીન છે." },
+        { q: "________ ખંડમાં નાઈલ નદી આવેલી છે.", o: ["આફ્રિકા", "એશિયા"], a: 0, e: "આફ્રિકા." },
+        { q: "હિંદ મહાસાગર પૃથ્વીના ________ ભાગમાં આવેલો છે.", o: ["દક્ષિણ", "પૂર્વ"], a: 0, e: "ભારતની દક્ષિણે." }
+    ];
+
+    const matchings = [
+        { l: "સૌથી મોટો ખંડ", c: "એશિયા", o: ["એશિયા", "ઓસ્ટ્રેલિયા", "પેસિફિક"] },
+        { l: "સૌથી ઊંડો મહાસાગર", c: "પેસિફિક", o: ["હિંદ", "પેસિફિક", "એન્ટાર્કટિકા"] },
+        { l: "સૌથી નાનો ખંડ", c: "ઓસ્ટ્રેલિયા", o: ["ઓસ્ટ્રેલિયા", "એશિયા", "યુરોપ"] },
+        { l: "બરફનો ખંડ", c: "એન્ટાર્કટિકા", o: ["આફ્રિકા", "એન્ટાર્કટિકા", "એટલાન્ટિક"] }
+    ];
+
+    let currentIdx = 0;
+    let score = 0;
+
+    function startQuiz() {
+        document.getElementById('learning-section').style.display = 'none';
+        document.getElementById('mcq-section').classList.add('active');
+        loadMCQ();
+    }
+
+    function loadMCQ() {
+        const data = mcqs[currentIdx];
+        document.getElementById('mcq-count').innerText = currentIdx + 1;
+        document.getElementById('q-text').innerText = data.q;
+        document.getElementById('q-exp').style.display = 'none';
+        document.getElementById('next-mcq').style.display = 'none';
+        const optGrid = document.getElementById('q-options');
+        optGrid.innerHTML = '';
+        data.o.forEach((opt, i) => {
+            const b = document.createElement('button');
+            b.className = 'opt-btn';
+            b.innerText = opt;
+            b.onclick = () => {
+                const btns = optGrid.querySelectorAll('button');
+                btns.forEach(btn => btn.disabled = true);
+                if(i === data.a) { score++; b.classList.add('correct'); }
+                else { b.classList.add('wrong'); btns[data.a].classList.add('correct');
+                       document.getElementById('q-exp').innerHTML = "<b>સમજૂતી:</b> "+data.e;
+                       document.getElementById('q-exp').style.display = 'block'; }
+                document.getElementById('next-mcq').style.display = 'block';
+            };
+            optGrid.appendChild(b);
+        });
+    }
+
+    function nextQuestion() {
+        currentIdx++;
+        if(currentIdx < mcqs.length) loadMCQ();
+        else { currentIdx = 0; document.getElementById('mcq-section').classList.remove('active'); 
+               document.getElementById('blank-section').classList.add('active'); loadBlank(); }
+    }
+
+    function loadBlank() {
+        const data = blanks[currentIdx];
+        document.getElementById('blank-count').innerText = currentIdx + 1;
+        document.getElementById('b-text').innerText = data.q;
+        document.getElementById('b-exp').style.display = 'none';
+        document.getElementById('next-blank').style.display = 'none';
+        const optGrid = document.getElementById('b-options');
+        optGrid.innerHTML = '';
+        data.o.forEach((opt, i) => {
+            const b = document.createElement('button');
+            b.className = 'opt-btn';
+            b.innerText = opt;
+            b.onclick = () => {
+                const btns = optGrid.querySelectorAll('button');
+                btns.forEach(btn => btn.disabled = true);
+                if(i === data.a) { score++; b.classList.add('correct'); }
+                else { b.classList.add('wrong'); btns[data.a].classList.add('correct');
+                       document.getElementById('b-exp').innerHTML = "<b>સમજૂતી:</b> "+data.e;
+                       document.getElementById('b-exp').style.display = 'block'; }
+                document.getElementById('next-blank').style.display = 'block';
+            };
+            optGrid.appendChild(b);
+        });
+    }
+
+    function nextBlank() {
+        currentIdx++;
+        if(currentIdx < blanks.length) loadBlank();
+        else { document.getElementById('blank-section').classList.remove('active'); 
+               document.getElementById('match-section').classList.add('active'); loadMatch(); }
+    }
+
+    function loadMatch() {
+        const list = document.getElementById('matching-list');
+        matchings.forEach((m, i) => {
+            const row = document.createElement('div');
+            row.className = 'matching-row';
+            row.innerHTML = `<span>${m.l}</span><span>→</span><select id="m-${i}">
+                <option value="">પસંદ કરો</option>${m.o.map(o => `<option value="${o}">${o}</option>`).join('')}
+            </select>`;
+            list.appendChild(row);
+        });
+    }
+
+    function showResult() {
+        matchings.forEach((m, i) => { if(document.getElementById(`m-${i}`).value === m.c) score++; });
+        document.getElementById('match-section').classList.remove('active');
+        document.getElementById('result-section').classList.add('active');
+        document.getElementById('final-score').innerText = score + "/39";
+    }
+</script>
+
+</body>
+</html>

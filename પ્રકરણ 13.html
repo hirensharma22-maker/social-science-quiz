@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>સામાજિક વિજ્ઞાન - પ્રકરણ ૧૩ ડિજિટલ લર્નિંગ</title>
+    <style>
+        :root {
+            --primary: #5d4037;
+            --secondary: #8d6e63;
+            --accent: #efebe9;
+            --success: #388e3c;
+            --error: #d32f2f;
+            --bg: #fafafa;
+        }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--bg); margin: 0; padding: 15px; color: #333; }
+        .container { max-width: 900px; margin: auto; background: #fff; padding: 25px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: 3px solid var(--primary); }
+        .header { text-align: center; margin-bottom: 30px; background: var(--primary); color: white; padding: 20px; border-radius: 15px; }
+        .author { font-size: 1.1em; margin-top: 10px; opacity: 0.9; }
+
+        .info-card { background: var(--accent); border-radius: 15px; padding: 20px; margin-bottom: 20px; border-left: 8px solid var(--secondary); position: relative; }
+        .audio-btn { position: absolute; right: 15px; top: 15px; background: var(--secondary); color: white; border: none; border-radius: 50%; width: 45px; height: 45px; cursor: pointer; font-size: 20px; }
+
+        .section-box { display: none; margin-top: 30px; animation: fadeIn 0.6s ease; }
+        .active { display: block; }
+        .question-text { font-size: 1.3em; font-weight: bold; color: var(--primary); margin-bottom: 20px; }
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        
+        button.opt-btn { padding: 15px; border: 2px solid #ddd; border-radius: 12px; background: #fff; cursor: pointer; transition: 0.3s; font-size: 1.1em; }
+        button.opt-btn:hover { background: var(--accent); border-color: var(--primary); }
+        .correct { background: var(--success) !important; color: white; }
+        .wrong { background: var(--error) !important; color: white; }
+        
+        .nav-btn { margin-top: 25px; padding: 15px; background: var(--primary); color: white; border: none; border-radius: 12px; width: 100%; font-size: 1.2em; cursor: pointer; display: none; }
+
+        .matching-row { display: grid; grid-template-columns: 1fr 0.2fr 1.2fr; gap: 10px; margin-bottom: 12px; align-items: center; }
+        select { padding: 10px; border-radius: 8px; border: 2px solid #ccc; width: 100%; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2 style="margin:0;">પ્રકરણ ૧૩: કાર્યનું મૂલ્ય</h2>
+        <div class="author">નિર્મિત: હીરેન શર્મા (ડબલ રાષ્ટ્રીય એવોર્ડી શિક્ષક)</div>
+    </div>
+
+    <div id="learning-section">
+        <div class="info-card" id="info1">
+            <button class="audio-btn" onclick="speak('info1')">🔊</button>
+            <h4 style="margin:0 0 10px 0; color:var(--primary);">૧. શ્રમનું ગૌરવ</h4>
+            <p>દરેક પ્રકારનું કામ મહત્વનું છે. કોઈ પણ કામ નાનું કે મોટું હોતું નથી. સમાજમાં સફાઈ કામદારથી લઈને ડૉક્ટર સુધીના તમામના કાર્યનું મૂલ્ય સમાન છે. શ્રમ દ્વારા જ વ્યક્તિ સ્વનિર્ભર બને છે અને દેશનો વિકાસ થાય છે.</p>
+        </div>
+
+        <div class="info-card" id="info2">
+            <button class="audio-btn" onclick="speak('info2')">🔊</button>
+            <h4 style="margin:0 0 10px 0; color:var(--primary);">૨. આર્થિક પ્રવૃત્તિઓ</h4>
+            <p>જે પ્રવૃત્તિ આવક મેળવવાના હેતુથી કરવામાં આવે તેને આર્થિક પ્રવૃત્તિ કહેવાય છે. ઉદાહરણ તરીકે ખેતી, પશુપાલન, વ્યાપાર અને નોકરી. જ્યારે સેવાના હેતુથી કરાતી પ્રવૃત્તિ બિન-આર્થિક પ્રવૃત્તિ કહેવાય છે.</p>
+        </div>
+
+        <button class="nav-btn" style="display:block;" onclick="startQuiz()">ક્વિઝ શરૂ કરો 🚀</button>
+    </div>
+
+    <div id="mcq-section" class="section-box">
+        <h3 style="color:var(--primary);">વિભાગ ૧: MCQ ક્વિઝ (<span id="mcq-count">1</span>/25)</h3>
+        <div class="question-text" id="q-text"></div>
+        <div class="options-grid" id="q-options"></div>
+        <button id="next-mcq" class="nav-btn" onclick="nextQuestion()">આગળ વધો</button>
+    </div>
+
+    <div id="blank-section" class="section-box">
+        <h3 style="color:var(--primary);">વિભાગ ૨: ખાલી જગ્યા (<span id="blank-count">1</span>/10)</h3>
+        <div class="question-text" id="b-text"></div>
+        <div class="options-grid" id="b-options"></div>
+        <button id="next-blank" class="nav-btn" onclick="nextBlank()">આગળ વધો</button>
+    </div>
+
+    <div id="match-section" class="section-box">
+        <h3 style="color:var(--primary);">વિભાગ ૩: જોડકાં જોડો</h3>
+        <div id="matching-list"></div>
+        <button class="nav-btn" style="display:block;" onclick="showResult()">પરિણામ જુઓ 🏁</button>
+    </div>
+
+    <div id="result-section" class="section-box" style="text-align:center;">
+        <h2 style="color:var(--success);">ખૂબ જ સરસ!</h2>
+        <div style="font-size:3.5em; font-weight:bold; color:var(--primary);" id="final-score">0</div>
+        <p>વવડી પ્રાથમિક શાળાના મહેનતકશ વિદ્યાર્થીઓ!</p>
+        <button class="nav-btn" style="display:block;" onclick="location.reload()">ફરીથી પ્રયત્ન કરો</button>
+    </div>
+</div>
+
+<script>
+    function speak(id) {
+        const text = document.getElementById(id).querySelector('p').innerText;
+        const speech = new SpeechSynthesisUtterance(text);
+        speech.lang = 'gu-IN';
+        window.speechSynthesis.speak(speech);
+    }
+
+    const mcqs = [
+        { q: "જે પ્રવૃત્તિ આવક મેળવવા માટે કરવામાં આવે તેને શું કહેવાય?", o: ["બિન-આર્થિક", "સામાજિક", "આર્થિક", "ધાર્મિક"], a: 2 },
+        { q: "નીચેનામાંથી કઈ પ્રવૃત્તિ આર્થિક પ્રવૃત્તિ છે?", o: ["માતા દ્વારા થતું બાળઉછેર", "ડૉક્ટર દ્વારા થતી મફત સેવા", "શિક્ષક દ્વારા ટ્યુશન ભણાવવું", "મંદિરમાં સેવા આપવી"], a: 2 },
+        { q: "દરેક કાર્ય પ્રત્યે કેવી દ્રષ્ટિ હોવી જોઈએ?", o: ["નાના-મોટાની", "ગૌરવની", "તુચ્છતાની", "ઉપેક્ષાની"], a: 1 },
+        { q: "ગામડામાં લોકોનો મુખ્ય વ્યવસાય કયો છે?", o: ["ઉદ્યોગ", "વ્યાપાર", "ખેતી", "સોફ્ટવેર"], a: 2 },
+        { q: "સમાજમાં સફાઈ કામદારનું કાર્ય કેવું છે?", o: ["નાનું", "ગૌરવવંતું", "બિનજરૂરી", "ઓછું મૂલ્યવાન"], a: 1 },
+        { q: "વ્યક્તિ ક્યારે સ્વનિર્ભર બને છે?", o: ["ઘરે બેસી રહેવાથી", "શ્રમ અને કાર્ય કરવાથી", "માત્ર ભણવાથી", "માત્ર રમવાથી"], a: 1 },
+        { q: "પશુપાલન એ કેવા પ્રકારની પ્રવૃત્તિ છે?", o: ["આર્થિક", "બિન-આર્થિક", "કેવળ મનોરંજન", "વૈજ્ઞાનિક"], a: 0 },
+        { q: "કયું કાર્ય દેશના વિકાસમાં ફાળો આપે છે?", o: ["માત્ર ઓફિસનું કાર્ય", "માત્ર ખેતરનું કાર્ય", "દરેક પ્રામાણિક કાર્ય", "માત્ર ડૉક્ટરનું કાર્ય"], a: 2 },
+        { q: "માતા પોતાના બાળકને ભણાવે તે કેવી પ્રવૃત્તિ ગણાય?", o: ["આર્થિક", "બિન-આર્થિક", "ઉદ્યોગ", "રોજગાર"], a: 1 },
+        { q: "સ્ટીલની ફેક્ટરીમાં મજૂરી કરતો વ્યક્તિ કયા ક્ષેત્રમાં આવે?", o: ["ખેતી", "સેવા", "ઉદ્યોગ", "ધર્મ"], a: 2 },
+        { q: "આધુનિક સમયમાં કઈ સેવાઓનું મહત્વ વધ્યું છે?", o: ["માત્ર ખેતી", "માહિતી ટેકનોલોજી અને સેવા", "માત્ર શિકાર", "માત્ર ફળ વીણવા"], a: 1 },
+        { q: "કયા વ્યવસાયમાં કૌશલ્યની વધુ જરૂર પડે છે?", o: ["તમામ વ્યવસાયમાં", "માત્ર ગાયન", "માત્ર રમત", "માત્ર ભણતર"], a: 0 },
+        { q: "શ્રમનું ગૌરવ એટલે શું?", o: ["કામને તિરસ્કારવું", "કામ પ્રત્યે આદર રાખવો", "કામની ચોરી કરવી", "બીજા પાસે કામ કરાવવું"], a: 1 },
+        { q: "ખેડૂત દ્વારા થતી ખેતી એ કેવું ક્ષેત્ર છે?", o: ["પ્રાથમિક", "માધ્યમિક", "સેવા", "સરકારી"], a: 0 },
+        { q: "શિક્ષક, વકીલ અને ડૉક્ટર કયા ક્ષેત્રમાં ગણાય?", o: ["ખેતી", "ઉદ્યોગ", "સેવા ક્ષેત્ર", "વેપાર"], a: 2 },
+        { q: "કાર્ય કરવાથી વ્યક્તિને શું મળે છે?", o: ["આર્થિક વળતર અને માનસિક સંતોષ", "માત્ર થાક", "માત્ર પૈસા", "માત્ર નિરાશા"], a: 0 },
+        { q: "કોઈપણ કાર્ય નાનું નથી આ વાત કોણે સમજાવી હતી?", o: ["ગાંધીજી", "હિટલર", "નેપોલિયન", "અકબર"], a: 0 },
+        { q: "ગામડામાંથી લોકો શહેરોમાં કેમ જાય છે?", o: ["માત્ર ફરવા માટે", "રોજગાર અને સારી સુવિધા માટે", "માત્ર ઘર જોવા", "માત્ર ભીડ માટે"], a: 1 },
+        { q: "સ્વનિર્ભરતા એટલે શું?", o: ["બીજા પર આધાર રાખવો", "પોતાના પગ પર ઊભા રહેવું", "સરકાર પર આધાર રાખવો", "કામ ન કરવું"], a: 1 },
+        { q: "નીચેનામાંથી કોણ સેવા પૂરી પાડે છે?", o: ["ખેડૂત", "કડિયો", "ડ્રાઈવર", "માછીમાર"], a: 2 },
+        { q: "રોજગારના બદલામાં જે રકમ મળે તેને શું કહેવાય?", o: ["દાન", "પગાર/વળતર", "ભેટ", "કર"], a: 1 },
+        { q: "બાળ મજૂરી એ કેવું કામ છે?", o: ["ગૌરવવંતું", "કાનૂની ગુનો", "જરૂરી", "સારું"], a: 1 },
+        { q: "ટેલિવિઝન પર સમાચાર આપનાર કયા ક્ષેત્રમાં આવે?", o: ["ખેતી", "સેવા/માહિતી", "ઉદ્યોગ", "પશુપાલન"], a: 1 },
+        { q: "કુટુંબના સભ્યો દ્વારા ઘરમાં થતું કામ કેવી પ્રવૃત્તિ છે?", o: ["આર્થિક", "બિન-આર્થિક", "વેપારી", "ઔદ્યોગિક"], a: 1 },
+        { q: "શ્રમનું મૂલ્ય શેના પર નિર્ભર છે?", o: ["માત્ર સમય પર", "કૌશલ્ય અને મહેનત પર", "નસીબ પર", "વસ્ત્રો પર"], a: 1 }
+    ];
+
+    const blanks = [
+        { q: "આવક મેળવવા માટે થતી પ્રવૃત્તિને ________ પ્રવૃત્તિ કહે છે.", o: ["આર્થિક", "બિન-આર્થિક"], a: 0 },
+        { q: "ગાંધીજીએ ________ ના ગૌરવ પર ભાર મૂક્યો હતો.", o: ["શ્રમ", "આળસ"], a: 0 },
+        { q: "પશુપાલન એ ________ ક્ષેત્રની પ્રવૃત્તિ છે.", o: ["પ્રાથમિક", "સેવા"], a: 0 },
+        { q: "જે પ્રવૃત્તિ સેવા ભાવે થાય તેને ________ પ્રવૃત્તિ કહેવાય.", o: ["બિન-આર્થિક", "આર્થિક"], a: 0 },
+        { q: "દરેક વ્યવસાયમાં ________ ની જરૂર પડે છે.", o: ["કૌશલ્ય", "રજા"], a: 0 },
+        { q: "શહેરના ઉદ્યોગોમાં ________ ની જરૂરિયાત વધુ હોય છે.", o: ["કુશળ શ્રમિકો", "માત્ર મશીનો"], a: 0 },
+        { q: "ખેતીવાડી એ ________ ની કરોડરજ્જુ છે.", o: ["દેશ", "શહેર"], a: 0 },
+        { q: "કામ પ્રત્યે નિષ્ઠા રાખવાથી ________ વધે છે.", o: ["મૂલ્ય", "થાક"], a: 0 },
+        { q: "સ્વનિર્ભર વ્યક્તિ સમાજ માટે ________ રૂપ છે.", o: ["પ્રેરણા", "બોજ"], a: 0 },
+        { q: "બાળકોએ નાની ઉંમરે ________ ના બદલે શિક્ષણ મેળવવું જોઈએ.", o: ["મજૂરી", "ખેલકૂદ"], a: 0 }
+    ];
+
+    const matchings = [
+        { l: "ખેડૂત", c: "અનાજ પકવવું", o: ["અનાજ પકવવું", "સારવાર કરવી", "કાયદાનું જ્ઞાન"] },
+        { l: "ડૉક્ટર", c: "બીમારની સારવાર", o: ["ફર્નિચર બનાવવું", "બીમારની સારવાર", "ખેતર ખેડવું"] },
+        { l: "શિક્ષક", c: "વિદ્યાર્થીઓને ભણાવવા", o: ["વિદ્યાર્થીઓને ભણાવવા", "ગાડી ચલાવવી", "સફાઈ કરવી"] },
+        { l: "વણકર", c: "કાપડ વણવું", o: ["લોખંડ ટીપવું", "કાપડ વણવું", "દૂધ દોહવું"] }
+    ];
+
+    let currentIdx = 0;
+    let score = 0;
+
+    function startQuiz() {
+        document.getElementById('learning-section').style.display = 'none';
+        document.getElementById('mcq-section').classList.add('active');
+        loadMCQ();
+    }
+
+    function loadMCQ() {
+        const data = mcqs[currentIdx];
+        document.getElementById('mcq-count').innerText = currentIdx + 1;
+        document.getElementById('q-text').innerText = data.q;
+        document.getElementById('next-mcq').style.display = 'none';
+        const optGrid = document.getElementById('q-options');
+        optGrid.innerHTML = '';
+        data.o.forEach((opt, i) => {
+            const b = document.createElement('button');
+            b.className = 'opt-btn';
+            b.innerText = opt;
+            b.onclick = () => {
+                const btns = optGrid.querySelectorAll('button');
+                btns.forEach(btn => btn.disabled = true);
+                if(i === data.a) { score++; b.classList.add('correct'); }
+                else { b.classList.add('wrong'); btns[data.a].classList.add('correct'); }
+                document.getElementById('next-mcq').style.display = 'block';
+            };
+            optGrid.appendChild(b);
+        });
+    }
+
+    function nextQuestion() {
+        currentIdx++;
+        if(currentIdx < mcqs.length) loadMCQ();
+        else { currentIdx = 0; document.getElementById('mcq-section').classList.remove('active'); 
+               document.getElementById('blank-section').classList.add('active'); loadBlank(); }
+    }
+
+    function loadBlank() {
+        const data = blanks[currentIdx];
+        document.getElementById('blank-count').innerText = currentIdx + 1;
+        document.getElementById('b-text').innerText = data.q;
+        document.getElementById('next-blank').style.display = 'none';
+        const optGrid = document.getElementById('b-options');
+        optGrid.innerHTML = '';
+        data.o.forEach((opt, i) => {
+            const b = document.createElement('button');
+            b.className = 'opt-btn';
+            b.innerText = opt;
+            b.onclick = () => {
+                const btns = optGrid.querySelectorAll('button');
+                btns.forEach(btn => btn.disabled = true);
+                if(i === data.a) { score++; b.classList.add('correct'); }
+                else { b.classList.add('wrong'); btns[data.a].classList.add('correct'); }
+                document.getElementById('next-blank').style.display = 'block';
+            };
+            optGrid.appendChild(b);
+        });
+    }
+
+    function nextBlank() {
+        currentIdx++;
+        if(currentIdx < blanks.length) loadBlank();
+        else { document.getElementById('blank-section').classList.remove('active'); 
+               document.getElementById('match-section').classList.add('active'); loadMatch(); }
+    }
+
+    function loadMatch() {
+        const list = document.getElementById('matching-list');
+        matchings.forEach((m, i) => {
+            const row = document.createElement('div');
+            row.className = 'matching-row';
+            row.innerHTML = `<span>${m.l}</span><span>→</span><select id="m-${i}">
+                <option value="">પસંદ કરો</option>${m.o.map(o => `<option value="${o}">${o}</option>`).join('')}
+            </select>`;
+            list.appendChild(row);
+        });
+    }
+
+    function showResult() {
+        matchings.forEach((m, i) => { if(document.getElementById(`m-${i}`).value === m.c) score++; });
+        document.getElementById('match-section').classList.remove('active');
+        document.getElementById('result-section').classList.add('active');
+        document.getElementById('final-score').innerText = score + "/39";
+    }
+</script>
+</body>
+</html>

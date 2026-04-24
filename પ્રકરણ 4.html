@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>સામાજિક વિજ્ઞાન - પ્રકરણ ૪ ડિજિટલ લર્નિંગ</title>
+    <style>
+        :root {
+            --primary: #5d4037;
+            --secondary: #8d6e63;
+            --accent: #bf360c;
+            --success: #388e3c;
+            --error: #d32f2f;
+            --bg: #fdf5e6;
+        }
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            background: var(--bg); margin: 0; padding: 15px; color: #333; 
+        }
+        .container { 
+            max-width: 900px; margin: auto; background: #fff; 
+            padding: 25px; border-radius: 25px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+            border: 3px solid var(--primary);
+        }
+        .header { text-align: center; margin-bottom: 30px; background: var(--primary); color: white; padding: 20px; border-radius: 15px; }
+        .author { font-size: 1.1em; margin-top: 10px; opacity: 0.9; }
+
+        /* લર્નિંગ સેક્શન */
+        .info-card { 
+            background: #fff9c4; border-radius: 15px; padding: 20px; 
+            margin-bottom: 20px; border-left: 8px solid var(--accent);
+            position: relative; animation: slideIn 0.5s ease;
+        }
+        .audio-btn { 
+            position: absolute; right: 15px; top: 15px; 
+            background: var(--accent); color: white; border: none; 
+            border-radius: 50%; width: 45px; height: 45px; 
+            cursor: pointer; font-size: 20px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        /* ક્વિઝ સેક્શન */
+        .section-box { display: none; margin-top: 30px; animation: fadeIn 0.6s ease; }
+        .active { display: block; }
+        .question-text { font-size: 1.3em; font-weight: bold; color: #3e2723; margin-bottom: 20px; }
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        
+        button.opt-btn { 
+            padding: 15px; border: 2px solid #ddd; border-radius: 12px; 
+            background: #fff; cursor: pointer; transition: 0.3s; font-size: 1.1em;
+        }
+        button.opt-btn:hover { background: #efebe9; border-color: var(--accent); }
+        .correct { background: var(--success) !important; color: white; border-color: #1b5e20 !important; }
+        .wrong { background: var(--error) !important; color: white; border-color: #b71c1c !important; }
+        
+        .explanation { 
+            margin-top: 15px; padding: 15px; background: #e8f5e9; 
+            border-radius: 10px; border-left: 5px solid var(--success); display: none;
+        }
+
+        .nav-btn { 
+            margin-top: 25px; padding: 15px; background: var(--primary); 
+            color: white; border: none; border-radius: 12px; width: 100%; 
+            font-size: 1.2em; cursor: pointer; display: none;
+        }
+
+        .matching-row { display: grid; grid-template-columns: 1fr 0.2fr 1.2fr; gap: 10px; margin-bottom: 12px; align-items: center; }
+        select { padding: 10px; border-radius: 8px; border: 2px solid #ccc; width: 100%; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideIn { from { transform: translateX(-20px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2 style="margin:0;">પ્રકરણ ૪: ઇતિહાસ જાણવાના સ્ત્રોત અને સમયરેખા</h2>
+        <div class="author">નિર્મિત: હીરેન શર્મા (ડબલ રાષ્ટ્રીય એવોર્ડી શિક્ષક)</div>
+    </div>
+
+    <div id="learning-section">
+        <h3 style="color:var(--primary); text-align:center;">📜 ઇતિહાસના સાધનોની સમજૂતી</h3>
+        
+        <div class="info-card" id="info1">
+            <button class="audio-btn" onclick="speak('info1')">🔊</button>
+            <h4 style="margin:0 0 10px 0; color:var(--accent);">૧. તાડપત્ર અને ભોજપત્ર</h4>
+            <p>પ્રાચીન સમયમાં માનવી લખવા માટે તાડના વૃક્ષના પર્ણ (તાડપત્ર) અથવા હિમાલયમાં થતા 'ભૂર્જ' નામના વૃક્ષની પાતળી આંતરછાલ (ભોજપત્ર) નો ઉપયોગ કરતો હતો. આ હસ્તપ્રતો દ્વારા આપણને તે સમયની ભાષા અને જીવનશૈલીની જાણકારી મળે છે.</p>
+        </div>
+
+        <div class="info-card" id="info2">
+            <button class="audio-btn" onclick="speak('info2')">🔊</button>
+            <h4 style="margin:0 0 10px 0; color:var(--accent);">૨. અભિલેખો અને શિલાલેખો</h4>
+            <p>પથ્થર કે ધાતુ પર કોતરેલા લેખને અભિલેખ કહેવાય છે. રાજાઓ પોતાના આદેશો કે વિજયની ગાથા પથ્થર પર કોતરાવતા હતા. જૂનાગઢમાં આવેલો અશોકનો શિલાલેખ ખૂબ જ જાણીતો છે.</p>
+        </div>
+
+        <div class="info-card" id="info3">
+            <button class="audio-btn" onclick="speak('info3')">🔊</button>
+            <h4 style="margin:0 0 10px 0; color:var(--accent);">૩. સિક્કા અને સમયરેખા</h4>
+            <p>સિક્કા પણ ઇતિહાસ જાણવાના મહત્વના સાધનો છે. પંચમાર્ક સિક્કા સૌથી જૂના સિક્કા ગણાય છે. ઇતિહાસમાં સમયની ગણતરી ઇસુ ખ્રિસ્તના જન્મના આધારે (A.D. અને B.C.) કરવામાં આવે છે.</p>
+        </div>
+
+        <button id="start-btn" class="nav-btn" style="display:block; background:var(--success);" onclick="startQuiz()">ચાલો, ક્વિઝ શરૂ કરીએ! 🚀</button>
+    </div>
+
+    <div id="mcq-section" class="section-box">
+        <h3 style="color:var(--primary);">વિભાગ 1: MCQ ક્વિઝ (<span id="mcq-count">1</span>/25)</h3>
+        <div class="question-text" id="q-text"></div>
+        <div class="options-grid" id="q-options"></div>
+        <div class="explanation" id="q-exp"></div>
+        <button id="next-mcq" class="nav-btn" onclick="nextQuestion()">આગળનો પ્રશ્ન</button>
+    </div>
+
+    <div id="blank-section" class="section-box">
+        <h3 style="color:var(--primary);">વિભાગ 2: ખાલી જગ્યા પૂરો (<span id="blank-count">1</span>/10)</h3>
+        <div class="question-text" id="b-text"></div>
+        <div class="options-grid" id="b-options"></div>
+        <div class="explanation" id="b-exp"></div>
+        <button id="next-blank" class="nav-btn" onclick="nextBlank()">આગળ વધો</button>
+    </div>
+
+    <div id="match-section" class="section-box">
+        <h3 style="color:var(--primary);">વિભાગ 3: યોગ્ય જોડકાં જોડો</h3>
+        <div id="matching-list"></div>
+        <button id="finish-btn" class="nav-btn" onclick="showResult()" style="display:block;">પરિણામ જુઓ 🏁</button>
+    </div>
+
+    <div id="result-section" class="section-box" style="text-align:center;">
+        <h2 style="color:var(--success);">અદભૂત!</h2>
+        <div style="font-size:3.5em; font-weight:bold; color:var(--primary);" id="final-score">0</div>
+        <p>તમે ઇતિહાસના વિષયમાં નિષ્ણાત બની રહ્યા છો!</p>
+        <button class="nav-btn" style="display:block;" onclick="location.reload()">ફરીથી પ્રયત્ન કરો</button>
+    </div>
+</div>
+
+<script>
+    function speak(id) {
+        const text = document.getElementById(id).querySelector('p').innerText;
+        const speech = new SpeechSynthesisUtterance(text);
+        speech.lang = 'gu-IN';
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(speech);
+    }
+
+    const mcqs = [
+        { q: "ઇતિહાસ જાણવા માટે પથ્થર પર કોતરેલા લેખને શું કહેવાય છે?", o: ["ભોજપત્ર", "તાડપત્ર", "અભિલેખ", "તામ્રપત્ર"], a: 2, e: "પથ્થર કે ધાતુ પરના લેખને અભિલેખ કહેવાય છે." },
+        { q: "ભોજપત્ર કયા વૃક્ષની છાલ પર લખવામાં આવતા હતા?", o: ["પીપળો", "વડ", "ભૂર્જ", "આસોપાલવ"], a: 2, e: "ભૂર્જ વૃક્ષની આંતરછાલ પર ભોજપત્ર લખાય છે." },
+        { q: "ગુજરાતમાં અશોકનો શિલાલેખ કયા શહેરમાં આવેલો છે?", o: ["અમદાવાદ", "જૂનાગઢ", "વડોદરા", "પાટણ"], a: 1, e: "અશોકનો શિલાલેખ જૂનાગઢમાં ગિરનારની તળેટીમાં છે." },
+        { q: "સૌથી જૂના સિક્કા કયા ગણાય છે?", o: ["સોનાના", "પંચમાર્ક", "મોર્યકાલીન", "બ્રિટિશ"], a: 1, e: "પંચમાર્ક સિક્કા સૌથી જૂના ગણાય છે." },
+        { q: "ઇતિહાસ એટલે શું?", o: ["ભવિષ્ય", "વર્તમાન", "માનવ સમાજનો ભૂતકાળ", "વાર્તા"], a: 2, e: "ભૂતકાળની ઘટનાઓની વિધિવત જાણકારી એટલે ઇતિહાસ." },
+        { q: "તામ્રપત્ર એટલે કઈ ધાતુ પર કોતરેલો લેખ?", o: ["સોનું", "ચાંદી", "તાંબુ", "લોખંડ"], a: 2, e: "તાંબાના પતરા પર કોતરેલા લેખને તામ્રપત્ર કહે છે." },
+        { q: "ભૂર્જ નામના વૃક્ષો ક્યાં જોવા મળે છે?", o: ["હિમાલયમાં", "કચ્છમાં", "ગીરમાં", "નીલગિરિ"], a: 0, e: "આ વૃક્ષો હિમાલયના ઊંચા પહાડોમાં થાય છે." },
+        { q: "AD (Anno Domini) એટલે કોના જન્મ પછીનો સમય?", o: ["ગાંધીજી", "ઇસુ ખ્રિસ્ત", "બુદ્ધ", "મહાવીર સ્વામી"], a: 1, e: "ઇસુ ખ્રિસ્તના જન્મ પછીનો સમય." },
+        { q: "ભારત દેશનું નામ કઈ નદી પરથી 'ઇન્ડિયા' પડ્યું છે?", o: ["ગંગા", "યમુના", "ઇન્ડસ (સિંધુ)", "નર્મદા"], a: 2, e: "સિંધુ નદીને ગ્રીક લોકો ઇન્ડસ કહેતા હતા." },
+        { q: "કયા પુસ્તકમાં હસ્તપ્રતો સચવાયેલી જોવા મળે છે?", o: ["શાળામાં", "મંદિરો અને મઠોમાં", "બજારમાં", "ઘરમાં"], a: 1, e: "પ્રાચીન હસ્તપ્રતો મઠો અને મંદિરોમાં સચવાયેલી છે." },
+        { q: "પંચમાર્ક સિક્કા કઈ સદીના ગણાય છે?", o: ["ઇ.સ. પૂર્વે ૫ મી", "ઇ.સ. ૧૦ મી", "ઇ.સ. ૨૧ મી", "ઇ.સ. ૧૨ મી"], a: 0, e: "ઇ.સ. પૂર્વે ૫ મી સદીના." },
+        { q: "અભ્યાસીઓ ઇતિહાસને જાણવા માટે કોનો ઉપયોગ કરે છે?", o: ["નકશા", "સ્ત્રોતો", "વાર્તા", "કલ્પના"], a: 1, e: "પુરાતત્ત્વીય સ્ત્રોતોનો ઉપયોગ થાય છે." },
+        { q: "BC (Before Christ) એટલે શું?", o: ["જન્મ પછી", "જન્મ પહેલા", "વર્તમાન", "ભવિષ્ય"], a: 1, e: "ઇસુ ખ્રિસ્તના જન્મ પહેલાનો સમય." },
+        { q: "તાડપત્ર કયા વૃક્ષના પર્ણ પર લખાય છે?", o: ["ભૂર્જ", "તાડ", "કેળ", "આંબો"], a: 1, e: "તાડના વૃક્ષના પર્ણ પર." },
+        { q: "શ્રી હેમચંદ્રાચાર્ય જૈન જ્ઞાનભંડાર ક્યાં આવેલો છે?", o: ["પાટણ", "અમદાવાદ", "ખંભાત", "સુરત"], a: 0, e: "પાટણમાં હેમચંદ્રાચાર્ય જૈન ભંડાર છે." },
+        { q: "કોણ ભૂતકાળના અવશેષોનો અભ્યાસ કરે છે?", o: ["ડોક્ટર", "વૈજ્ઞાનિક", "પુરાતત્ત્વશાસ્ત્રી", "એન્જિનિયર"], a: 2, e: "Archaeologist અથવા પુરાતત્ત્વશાસ્ત્રી." },
+        { q: "કચ્છમાં કયું સ્થળ ઇતિહાસ માટે જાણીતું છે?", o: ["ધોળાવીરા", "સોમનાથ", "દ્વારકા", "પોરબંદર"], a: 0, e: "ધોળાવીરા હડપ્પીય સંસ્કૃતિનું સ્થળ છે." },
+        { q: "ઇરાનીઓ સિંધુ નદીને શું કહેતા હતા?", o: ["ઇન્ડસ", "હિન્ડોસ", "ગંગા", "સરસ્વતી"], a: 1, e: "ઇરાનીઓ 'હિન્ડોસ' કહેતા હતા." },
+        { q: "હસ્તપ્રતો કઈ ભાષામાં લખાયેલી જોવા મળે છે?", o: ["સંસ્કૃત અને પ્રાકૃત", "અંગ્રેજી", "હિન્દી", "જાપાની"], a: 0, e: "મોટે ભાગે સંસ્કૃત, પ્રાકૃત અને તમિલમાં." },
+        { q: "ઇતિહાસ આપણને ભૂતકાળના કયા પાસાની માહિતી આપે છે?", o: ["ટેકનોલોજી", "જીવનશૈલી", "રીત-રિવાજો", "તમામ"], a: 3, e: "ઇતિહાસ માનવ જીવનના તમામ પાસાની માહિતી આપે છે." },
+        { q: "ધાતુના પતરા પર કોતરેલા લેખને શું કહેવાય?", o: ["તામ્રપત્ર", "અભિલેખ", "ભોજપત્ર", "કાવ્ય"], a: 0, e: "તેને તામ્રપત્ર કહેવાય છે." },
+        { q: "કયો સ્ત્રોત લેખિત માહિતી પૂરી પાડે છે?", o: ["સિક્કા", "હાડકાં", "હસ્તપ્રત", "ઓજારો"], a: 2, e: "હસ્તપ્રતોમાં લખાણ જોવા મળે છે." },
+        { q: "પુરાતત્ત્વશાસ્ત્રીઓને અંગ્રેજીમાં શું કહેવાય?", o: ["Historian", "Archaeologist", "Explorer", "Teacher"], a: 1, e: "Archaeologist." },
+        { q: "વર્તમાનપત્રમાં આવતી 'આજથી ૧૦૦ વર્ષ પહેલા' ની કોલમ શું છે?", o: ["સમાચાર", "ઇતિહાસ", "જાહેરાત", "રમત"], a: 1, e: "તે ભૂતકાળની માહિતી એટલે કે ઇતિહાસ છે." },
+        { q: "CE (Common Era) એટલે શું?", o: ["સાધારણ યુગ (AD)", "જુનો યુગ", "ભવિષ્ય", "નવો યુગ"], a: 0, e: "CE એટલે AD ની જગ્યાએ વપરાતો શબ્દ." }
+    ];
+
+    const blanks = [
+        { q: "________ એટલે પથ્થર કે ધાતુ પર કોતરેલા લેખ.", o: ["અભિલેખ", "ભોજપત્ર"], a: 0, e: "અભિલેખો કાયમી હોય છે." },
+        { q: "ભૂર્જ નામના વૃક્ષો ________ પર્વત પર થાય છે.", o: ["અરવલ્લી", "હિમાલય"], a: 1, e: "હિમાલયની ઊંચાઈએ." },
+        { q: "સૌથી જૂના સિક્કા ________ છે.", o: ["પંચમાર્ક", "રૂપિયો"], a: 0, e: "પંચમાર્ક સિક્કા." },
+        { q: "BC એટલે ઇસુ ખ્રિસ્તના જન્મ ________ નો સમય.", o: ["પહેલા", "પછી"], a: 0, e: "Before Christ." },
+        { q: "તાડપત્ર એટલે ________ ના પર્ણ પર લખાયેલા લેખ.", o: ["તાડ", "કેળ"], a: 0, e: "તાડના પર્ણ." },
+        { q: "જૂનાગઢનો શિલાલેખ રાજા ________ નો છે.", o: ["અશોક", "અકબર"], a: 0, e: "સમ્રાટ અશોક." },
+        { q: "તાંબાના પતરા પર કોતરેલા લેખને ________ કહે છે.", o: ["તામ્રપત્ર", "શિલાલેખ"], a: 0, e: "તાંબા પરથી તામ્રપત્ર." },
+        { q: "ઇન્ડિયા શબ્દ ________ પરથી ઉતરી આવ્યો છે.", o: ["ઇન્ડસ", "હિન્દુ"], a: 0, e: "Indus નદી." },
+        { q: "હસ્તપ્રતો ________ માં સચવાયેલી જોવા મળે છે.", o: ["મંદિરો-મઠો", "બજારો"], a: 0, e: "ધાર્મિક સ્થળોએ." },
+        { q: "ઇતિહાસ જાણવાના સાધનોને ________ કહેવામાં આવે છે.", o: ["સ્ત્રોત", "પરિણામ"], a: 0, e: "Historical Sources." }
+    ];
+
+    const matchings = [
+        { l: "ભૂર્જ વૃક્ષ", c: "હિમાલય", o: ["હિમાલય", "ગીર", "ગિરનાર"] },
+        { l: "અભિલેખ", c: "પથ્થર પર કોતરેલો લેખ", o: ["તાંબા પર લેખ", "પથ્થર પર કોતરેલો લેખ", "તાડના પર્ણ"] },
+        { l: "પંચમાર્ક સિક્કા", c: "સૌથી જૂના સિક્કા", o: ["સોનાના સિક્કા", "સૌથી જૂના સિક્કા", "નવા સિક્કા"] },
+        { l: "ઇ.સ. પૂર્વે (BC)", c: "ખ્રિસ્તના જન્મ પહેલા", o: ["જન્મ પછી", "જન્મ પહેલા", "આજે"] }
+    ];
+
+    let currentIdx = 0;
+    let score = 0;
+
+    function startQuiz() {
+        document.getElementById('learning-section').style.display = 'none';
+        document.getElementById('mcq-section').classList.add('active');
+        loadMCQ();
+    }
+
+    function loadMCQ() {
+        const data = mcqs[currentIdx];
+        document.getElementById('mcq-count').innerText = currentIdx + 1;
+        document.getElementById('q-text').innerText = data.q;
+        document.getElementById('q-exp').style.display = 'none';
+        document.getElementById('next-mcq').style.display = 'none';
+        const optGrid = document.getElementById('q-options');
+        optGrid.innerHTML = '';
+        data.o.forEach((opt, i) => {
+            const b = document.createElement('button');
+            b.className = 'opt-btn';
+            b.innerText = opt;
+            b.onclick = () => {
+                const btns = optGrid.querySelectorAll('button');
+                btns.forEach(btn => btn.disabled = true);
+                if(i === data.a) { score++; b.classList.add('correct'); }
+                else { b.classList.add('wrong'); btns[data.a].classList.add('correct');
+                       document.getElementById('q-exp').innerHTML = "<b>સમજૂતી:</b> "+data.e;
+                       document.getElementById('q-exp').style.display = 'block'; }
+                document.getElementById('next-mcq').style.display = 'block';
+            };
+            optGrid.appendChild(b);
+        });
+    }
+
+    function nextQuestion() {
+        currentIdx++;
+        if(currentIdx < mcqs.length) loadMCQ();
+        else { currentIdx = 0; document.getElementById('mcq-section').classList.remove('active'); 
+               document.getElementById('blank-section').classList.add('active'); loadBlank(); }
+    }
+
+    function loadBlank() {
+        const data = blanks[currentIdx];
+        document.getElementById('blank-count').innerText = currentIdx + 1;
+        document.getElementById('b-text').innerText = data.q;
+        document.getElementById('b-exp').style.display = 'none';
+        document.getElementById('next-blank').style.display = 'none';
+        const optGrid = document.getElementById('b-options');
+        optGrid.innerHTML = '';
+        data.o.forEach((opt, i) => {
+            const b = document.createElement('button');
+            b.className = 'opt-btn';
+            b.innerText = opt;
+            b.onclick = () => {
+                const btns = optGrid.querySelectorAll('button');
+                btns.forEach(btn => btn.disabled = true);
+                if(i === data.a) { score++; b.classList.add('correct'); }
+                else { b.classList.add('wrong'); btns[data.a].classList.add('correct');
+                       document.getElementById('b-exp').innerHTML = "<b>સમજૂતી:</b> "+data.e;
+                       document.getElementById('b-exp').style.display = 'block'; }
+                document.getElementById('next-blank').style.display = 'block';
+            };
+            optGrid.appendChild(b);
+        });
+    }
+
+    function nextBlank() {
+        currentIdx++;
+        if(currentIdx < blanks.length) loadBlank();
+        else { document.getElementById('blank-section').classList.remove('active'); 
+               document.getElementById('match-section').classList.add('active'); loadMatch(); }
+    }
+
+    function loadMatch() {
+        const list = document.getElementById('matching-list');
+        matchings.forEach((m, i) => {
+            const row = document.createElement('div');
+            row.className = 'matching-row';
+            row.innerHTML = `<span>${m.l}</span><span>→</span><select id="m-${i}">
+                <option value="">પસંદ કરો</option>${m.o.map(o => `<option value="${o}">${o}</option>`).join('')}
+            </select>`;
+            list.appendChild(row);
+        });
+    }
+
+    function showResult() {
+        matchings.forEach((m, i) => { if(document.getElementById(`m-${i}`).value === m.c) score++; });
+        document.getElementById('match-section').classList.remove('active');
+        document.getElementById('result-section').classList.add('active');
+        document.getElementById('final-score').innerText = score + "/39";
+    }
+</script>
+
+</body>
+</html>

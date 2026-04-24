@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>સામાજિક વિજ્ઞાન - પ્રકરણ ૬ ડિજિટલ લર્નિંગ</title>
+    <style>
+        :root {
+            --primary: #d84315;
+            --secondary: #ff8a65;
+            --accent: #ffeb3b;
+            --success: #2e7d32;
+            --error: #c62828;
+            --bg: #fff8e1;
+        }
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            background: var(--bg); margin: 0; padding: 15px; color: #333; 
+        }
+        .container { 
+            max-width: 900px; margin: auto; background: #fff; 
+            padding: 25px; border-radius: 25px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+            border: 3px solid var(--primary);
+        }
+        .header { text-align: center; margin-bottom: 30px; background: var(--primary); color: white; padding: 20px; border-radius: 15px; }
+        .author { font-size: 1.1em; margin-top: 10px; opacity: 0.9; }
+
+        /* લર્નિંગ સેક્શન */
+        .info-card { 
+            background: #fff3e0; border-radius: 15px; padding: 20px; 
+            margin-bottom: 20px; border-left: 8px solid var(--primary);
+            position: relative; animation: slideIn 0.5s ease;
+        }
+        .audio-btn { 
+            position: absolute; right: 15px; top: 15px; 
+            background: var(--primary); color: white; border: none; 
+            border-radius: 50%; width: 45px; height: 45px; 
+            cursor: pointer; font-size: 20px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        /* ક્વિઝ સેક્શન */
+        .section-box { display: none; margin-top: 30px; animation: fadeIn 0.6s ease; }
+        .active { display: block; }
+        .question-text { font-size: 1.3em; font-weight: bold; color: #bf360c; margin-bottom: 20px; }
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        
+        button.opt-btn { 
+            padding: 15px; border: 2px solid #ddd; border-radius: 12px; 
+            background: #fff; cursor: pointer; transition: 0.3s; font-size: 1.1em;
+        }
+        button.opt-btn:hover { background: #fbe9e7; border-color: var(--primary); }
+        .correct { background: var(--success) !important; color: white; border-color: #1b5e20 !important; }
+        .wrong { background: var(--error) !important; color: white; border-color: #b71c1c !important; }
+        
+        .explanation { 
+            margin-top: 15px; padding: 15px; background: #e0f2f1; 
+            border-radius: 10px; border-left: 5px solid var(--success); display: none;
+        }
+
+        .nav-btn { 
+            margin-top: 25px; padding: 15px; background: var(--primary); 
+            color: white; border: none; border-radius: 12px; width: 100%; 
+            font-size: 1.2em; cursor: pointer; display: none;
+        }
+
+        .matching-row { display: grid; grid-template-columns: 1fr 0.2fr 1.2fr; gap: 10px; margin-bottom: 12px; align-items: center; }
+        select { padding: 10px; border-radius: 8px; border: 2px solid #ccc; width: 100%; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideIn { from { transform: translateX(-20px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2 style="margin:0;">પ્રકરણ ૬: ભારતીય સભ્યતાનો પ્રારંભ</h2>
+        <div class="author">નિર્મિત: હીરેન શર્મા (ડબલ રાષ્ટ્રીય એવોર્ડી શિક્ષક)</div>
+    </div>
+
+    <div id="learning-section">
+        <h3 style="color:var(--primary); text-align:center;">🏛️ હડપ્પીય સભ્યતાની વિશેષતાઓ</h3>
+        
+        <div class="info-card" id="info1">
+            <button class="audio-btn" onclick="speak('info1')">🔊</button>
+            <h4 style="margin:0 0 10px 0; color:var(--primary);">૧. નગર આયોજન</h4>
+            <p>હડપ્પીય સભ્યતાનું નગર આયોજન ખૂબ જ સુવ્યવસ્થિત હતું. રસ્તાઓ એકબીજાને કાટખૂણે કાપતા હતા અને ગંદા પાણીના નિકાલ માટે ગટર વ્યવસ્થા હતી. નગરના પશ્ચિમ ભાગમાં કિલ્લો અને પૂર્વ ભાગમાં સામાન્ય પ્રજા રહેતી હતી.</p>
+        </div>
+
+        <div class="info-card" id="info2">
+            <button class="audio-btn" onclick="speak('info2')">🔊</button>
+            <h4 style="margin:0 0 10px 0; color:var(--primary);">૨. કૃષિ અને પશુપાલન</h4>
+            <p>સિંધુ ખીણના લોકો ખેતીમાં ઘઉં, જવ, વટાણા અને તલ પકવતા હતા. ખેતર ખેડવા માટે તેઓ લાકડાના હળનો ઉપયોગ કરતા હતા. તેઓ ગાય, ભેંસ, બકરી અને હાથી જેવા પશુઓ પણ પાળતા હતા.</p>
+        </div>
+
+        <div class="info-card" id="info3">
+            <button class="audio-btn" onclick="speak('info3')">🔊</button>
+            <h4 style="margin:0 0 10px 0; color:var(--primary);">૩. લોથલ: પ્રાચીન બંદર</h4>
+            <p>લોથલ અમદાવાદ જિલ્લાના ધોળકા તાલુકામાં ભોગાવો નદીના કિનારે આવેલું છે. અહીંથી વહાણ લાંગરવા માટેનો 'ધક્કો' (Dockyard) મળી આવ્યો છે, જે દર્શાવે છે કે તે પ્રાચીન ભારતનું સમૃદ્ધ બંદર હતું.</p>
+        </div>
+
+        <button id="start-btn" class="nav-btn" style="display:block; background:var(--success);" onclick="startQuiz()">ચાલો, ક્વિઝ શરૂ કરીએ! 🚀</button>
+    </div>
+
+    <div id="mcq-section" class="section-box">
+        <h3 style="color:var(--primary);">વિભાગ 1: MCQ ક્વિઝ (<span id="mcq-count">1</span>/25)</h3>
+        <div class="question-text" id="q-text"></div>
+        <div class="options-grid" id="q-options"></div>
+        <div class="explanation" id="q-exp"></div>
+        <button id="next-mcq" class="nav-btn" onclick="nextQuestion()">આગળ વધો</button>
+    </div>
+
+    <div id="blank-section" class="section-box">
+        <h3 style="color:var(--primary);">વિભાગ 2: ખાલી જગ્યા પૂરો (<span id="blank-count">1</span>/10)</h3>
+        <div class="question-text" id="b-text"></div>
+        <div class="options-grid" id="b-options"></div>
+        <div class="explanation" id="b-exp"></div>
+        <button id="next-blank" class="nav-btn" onclick="nextBlank()">આગળ વધો</button>
+    </div>
+
+    <div id="match-section" class="section-box">
+        <h3 style="color:var(--primary);">વિભાગ 3: યોગ્ય જોડકાં જોડો</h3>
+        <div id="matching-list"></div>
+        <button id="finish-btn" class="nav-btn" onclick="showResult()" style="display:block;">રિઝલ્ટ જુઓ 🏁</button>
+    </div>
+
+    <div id="result-section" class="section-box" style="text-align:center;">
+        <h2 style="color:var(--success);">ખૂબ સરસ!</h2>
+        <div style="font-size:3.5em; font-weight:bold; color:var(--primary);" id="final-score">0</div>
+        <p>વવડી પ્રાથમિક શાળાના તેજસ્વી વિદ્યાર્થી!</p>
+        <button class="nav-btn" style="display:block;" onclick="location.reload()">ફરીથી શીખો</button>
+    </div>
+</div>
+
+<script>
+    function speak(id) {
+        const text = document.getElementById(id).querySelector('p').innerText;
+        const speech = new SpeechSynthesisUtterance(text);
+        speech.lang = 'gu-IN';
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(speech);
+    }
+
+    const mcqs = [
+        { q: "હડપ્પીય સભ્યતા સૌ પ્રથમ કયા વર્ષે શોધાઈ હતી?", o: ["૧૯૨૧", "૧૯૪૭", "૧૯૫૦", "૧૯૦૧"], a: 0, e: "૧૯૨૧માં પંજાબના હડપ્પા સ્થળેથી આ સભ્યતા મળી આવી હતી." },
+        { q: "સિંધુ ખીણની સભ્યતાનું મુખ્ય બંદર કયું હતું?", o: ["ધોળાવીરા", "લોથલ", "હડપ્પા", "રોપર"], a: 1, e: "લોથલ એ પ્રાચીન ભારતનું સમૃદ્ધ બંદર હતું." },
+        { q: "હડપ્પીય સભ્યતામાં ખેતર ખેડવા માટે શેનો ઉપયોગ થતો હતો?", o: ["ટ્રેક્ટર", "બળદ", "હળ", "પાવડો"], a: 2, e: "લાકડાના હળના અવશેષો મળી આવ્યા છે." },
+        { q: "વિશાળ સ્નાનાગાર કયા નગરમાંથી મળી આવ્યું છે?", o: ["હડપ્પા", "મોહેં-જો-દડો", "લોથલ", "કાલીબંગાન"], a: 1, e: "મોહેં-જો-દડોમાંથી જાહેર સ્નાનાગાર મળી આવ્યું છે." },
+        { q: "લોથલ કઈ નદીના કિનારે આવેલું છે?", o: ["નર્મદા", "ભોગાવો", "સાબરમતી", "તાપી"], a: 1, e: "અમદાવાદ જિલ્લાના ધોળકા તાલુકામાં ભોગાવો નદી કિનારે." },
+        { q: "કયું હડપ્પીય નગર ત્રણ ભાગમાં વહેંચાયેલું હતું?", o: ["લોથલ", "ધોળાવીરા", "કાલીબંગાન", "હડપ્પા"], a: 1, e: "ધોળાવીરા કિલ્લો, ઉપલું નગર અને નીચલું નગર એમ ત્રણ ભાગમાં હતું." },
+        { q: "હડપ્પીય સભ્યતાના લોકો કઈ ધાતુથી અજાણ હતા?", o: ["તાંબુ", "કાંસું", "લોખંડ", "સોનું"], a: 2, e: "તેઓ લોખંડનો ઉપયોગ જાણતા ન હતા." },
+        { q: "કાલીબંગાન હાલ કયા રાજ્યમાં આવેલું છે?", o: ["ગુજરાત", "પંજાબ", "રાજસ્થાન", "હરિયાણા"], a: 2, e: "કાલીબંગાન રાજસ્થાનમાં છે, જ્યાં ખેડેલા ખેતરના પુરાવા મળ્યા છે." },
+        { q: "સિંધુ સભ્યતાના નગરોમાં રસ્તાઓ એકબીજાને કેવી રીતે કાપતા હતા?", o: ["ગોળાકાર", "ત્રાંસા", "કાટખૂણે", "સમાંતર"], a: 2, e: "રસ્તાઓ કાટખૂણે (૯૦ ડિગ્રી) કાપતા હતા." },
+        { q: "હડપ્પીય સભ્યતાની લિપિ કેવી હતી?", o: ["દેવનાગરી", "ચિત્રલિપિ", "રોમન", "બ્રાહ્મી"], a: 1, e: "તેમની લિપિ રહસ્યમય અને ચિત્રોવાળી હતી." },
+        { q: "લોથલમાંથી વહાણ લાંગરવા માટે શું મળી આવ્યું છે?", o: ["કિલ્લો", "ધક્કો (Dockyard)", "કોઠાર", "બજાર"], a: 1, e: "વહાણ લાંગરવા માટેનો મોટો ધક્કો મળી આવ્યો છે." },
+        { q: "હડપ્પીય સભ્યતાના મકાનોમાં પૂરથી બચવા શું કરવામાં આવતું?", o: ["ઊંચા ઓટલા પર બાંધકામ", "દીવાલ બનાવવી", "માટી નાખવી", "ભોંયરું"], a: 0, e: "પૂરથી બચવા મકાનો ઊંચા ઓટલા પર બાંધવામાં આવતા." },
+        { q: "સિંધુ સભ્યતાના લોકો પૂજામાં કોને માનતા હતા?", o: ["માતૃકા દેવી", "પશુપતિ નાથ", "વૃક્ષ અને સૂર્ય", "તમામ"], a: 3, e: "તેઓ પ્રકૃતિ પૂજા અને માતૃકા પૂજામાં માનતા હતા." },
+        { q: "હડપ્પા હાલ કયા દેશમાં આવેલું છે?", o: ["ભારત", "પાકિસ્તાન", "અફઘાનિસ્તાન", "બાંગ્લાદેશ"], a: 1, e: "હડપ્પા પાકિસ્તાનના મોન્ટગોમરી જિલ્લામાં છે." },
+        { q: "ધોળાવીરા ગુજરાતના કયા વિસ્તારમાં આવેલું છે?", o: ["સૌરાષ્ટ્ર", "ભાલ", "કચ્છ", "ચરોતર"], a: 2, e: "કચ્છ જિલ્લાના ભચાઉ તાલુકાના ખદીરબેટમાં." },
+        { q: "હડપ્પીય સભ્યતાના સ્ત્રી-પુરુષો કેવા આભૂષણો પહેરતા?", o: ["હાર", "વીંટી", "ઝાંઝર", "તમામ"], a: 3, e: "સોના, ચાંદી અને કિંમતી પથ્થરોના દાગીના પહેરતા." },
+        { q: "નગરના પશ્ચિમ ભાગમાં કોનો વસવાટ હતો?", o: ["સામાન્ય પ્રજા", "શાસકો (કિલ્લો)", "ખેડૂતો", "વેપારીઓ"], a: 1, e: "પશ્ચિમ ભાગમાં કિલ્લો હતો જ્યાં શાસકો રહેતા." },
+        { q: "સિંધુ ખીણની સભ્યતાને બીજી કઈ સભ્યતા કહેવાય છે?", o: ["આર્ય", "હડપ્પીય", "વૈદિક", "મેસોપોટેમિયા"], a: 1, e: "હડપ્પા સ્થળ પરથી તેને હડપ્પીય સભ્યતા કહે છે." },
+        { q: "હડપ્પીય સભ્યતાનો અંત શેના કારણે થયો હોવાનું મનાય છે?", o: ["પૂર", "ભૂકંપ", "રોગચાળો", "તમામ"], a: 3, e: "પૂર કે આક્રમણ જેવા કારણો જવાબદાર હોઈ શકે." },
+        { q: "બાળકોના રમકડામાં શું મળી આવ્યું છે?", o: ["ગાડાં", "લસરપટ્ટી", "વીડિયો ગેમ", "પતંગ"], a: 0, e: "માટીના ગાડાં અને પશુ આકારના રમકડાં મળ્યા છે." },
+        { q: "હડપ્પીય સભ્યતામાં અનાજ સંગ્રહવા માટે શું હતું?", o: ["તિજોરી", "કોઠાર", "માટલાં", "પેટી"], a: 1, e: "નદી કિનારે મોટા અનાજના કોઠારો મળી આવ્યા છે." },
+        { q: "હડપ્પીય સભ્યતાના રસ્તાઓની બાજુમાં શું વ્યવસ્થા હતી?", o: ["બગીચા", "રાત્રિ પ્રકાશ (થાંભલા)", "દુકાનો", "કૂવા"], a: 1, e: "રસ્તાઓ પર રાત્રિ પ્રકાશની વ્યવસ્થા હોવાના પુરાવા છે." },
+        { q: "મૃતકોને દાટવાની પ્રથા ક્યાં જોવા મળી છે?", o: ["લોથલ", "હડપ્પા", "ધોળાવીરા", "સુરકોટડા"], a: 1, e: "હડપ્પામાં શબને દાટવાની પ્રથાના અવશેષો મળ્યા છે." },
+        { q: "હડપ્પીય સભ્યતાની નગરરચના કેવી હતી?", o: ["આયોજનબદ્ધ", "અસ્તવ્યસ્ત", "સાંકડી", "કાચી"], a: 0, e: "તેની મુખ્ય વિશેષતા આયોજનબદ્ધ નગરરચના હતી." },
+        { q: "ગુજરાતમાં હડપ્પીય સભ્યતાનું સ્થળ 'રંગપુર' ક્યાં છે?", o: ["અમદાવાદ", "રાજકોટ", "સુરેન્દ્રનગર", "કચ્છ"], a: 2, e: "રંગપુર સુરેન્દ્રનગર જિલ્લામાં આવેલું છે." }
+    ];
+
+    const blanks = [
+        { q: "હડપ્પીય સભ્યતાને ________ સભ્યતા પણ કહેવાય છે.", o: ["સિંધુ ખીણની", "ગંગા ખીણની"], a: 0, e: "સિંધુ નદીના કિનારે વિકસી હોવાથી." },
+        { q: "મોહેં-જો-દડોમાંથી વિશાળ ________ મળી આવ્યું છે.", o: ["સ્નાનાગાર", "બજાર"], a: 0, e: "જાહેર સ્નાનાગાર." },
+        { q: "લોથલ ________ જિલ્લામાં આવેલું છે.", o: ["કચ્છ", "અમદાવાદ"], a: 1, e: "અમદાવાદ જિલ્લાના ધોળકા તાલુકામાં." },
+        { q: "હડપ્પીય લોકો ખેતર ખેડવા ________ નો ઉપયોગ કરતા.", o: ["હળ", "પાવડો"], a: 0, e: "લાકડાના હળ." },
+        { q: "કચ્છમાં આવેલું હડપ્પીય નગર ________ છે.", o: ["લોથલ", "ધોળાવીરા"], a: 1, e: "ધોળાવીરા ખદીરબેટમાં છે." },
+        { q: "નગરના પૂર્વ ભાગમાં ________ વસવાટ કરતી હતી.", o: ["સામાન્ય પ્રજા", "શાસકો"], a: 0, e: "સામાન્ય પ્રજા પૂર્વમાં રહેતી." },
+        { q: "હડપ્પીય સભ્યતાની લિપિ ________ હતી.", o: ["ચિત્રલિપિ", "બ્રાહ્મી"], a: 0, e: "ચિત્રો અને સંકેતો વાળી." },
+        { q: "ગટર વ્યવસ્થા એ ________ સભ્યતાની ઓળખ છે.", o: ["હડપ્પીય", "વૈદિક"], a: 0, e: "ખૂબ જ આધુનિક ગટર વ્યવસ્થા હતી." },
+        { q: "લોથલમાંથી વહાણ લાંગરવા માટેનો ________ મળી આવ્યો છે.", o: ["ધક્કો", "પુલ"], a: 0, e: "જેને Dockyard કહેવાય છે." },
+        { q: "હડપ્પીય સભ્યતાના રસ્તાઓ એકબીજાને ________ કાપતા.", o: ["કાટખૂણે", "ત્રાંસા"], a: 0, e: "૯૦ અંશના ખૂણે." }
+    ];
+
+    const matchings = [
+        { l: "લોથલ", c: "પ્રાચીન બંદર", o: ["કિલ્લો", "પ્રાચીન બંદર", "સ્નાનાગાર"] },
+        { l: "ધોળાવીરા", c: "કચ્છ", o: ["અમદાવાદ", "રાજસ્થાન", "કચ્છ"] },
+        { l: "મોહેં-જો-દડો", c: "જાહેર સ્નાનાગાર", o: ["ખેડેલું ખેતર", "જાહેર સ્નાનાગાર", "હળ"] },
+        { l: "કાલીબંગાન", c: "ખેડેલા ખેતર", o: ["ખેડેલા ખેતર", "બંદર", "ટાપુ"] }
+    ];
+
+    let currentIdx = 0;
+    let score = 0;
+
+    function startQuiz() {
+        document.getElementById('learning-section').style.display = 'none';
+        document.getElementById('mcq-section').classList.add('active');
+        loadMCQ();
+    }
+
+    function loadMCQ() {
+        const data = mcqs[currentIdx];
+        document.getElementById('mcq-count').innerText = currentIdx + 1;
+        document.getElementById('q-text').innerText = data.q;
+        document.getElementById('q-exp').style.display = 'none';
+        document.getElementById('next-mcq').style.display = 'none';
+        const optGrid = document.getElementById('q-options');
+        optGrid.innerHTML = '';
+        data.o.forEach((opt, i) => {
+            const b = document.createElement('button');
+            b.className = 'opt-btn';
+            b.innerText = opt;
+            b.onclick = () => {
+                const btns = optGrid.querySelectorAll('button');
+                btns.forEach(btn => btn.disabled = true);
+                if(i === data.a) { score++; b.classList.add('correct'); }
+                else { b.classList.add('wrong'); btns[data.a].classList.add('correct');
+                       document.getElementById('q-exp').innerHTML = "<b>સમજૂતી:</b> "+data.e;
+                       document.getElementById('q-exp').style.display = 'block'; }
+                document.getElementById('next-mcq').style.display = 'block';
+            };
+            optGrid.appendChild(b);
+        });
+    }
+
+    function nextQuestion() {
+        currentIdx++;
+        if(currentIdx < mcqs.length) loadMCQ();
+        else { currentIdx = 0; document.getElementById('mcq-section').classList.remove('active'); 
+               document.getElementById('blank-section').classList.add('active'); loadBlank(); }
+    }
+
+    function loadBlank() {
+        const data = blanks[currentIdx];
+        document.getElementById('blank-count').innerText = currentIdx + 1;
+        document.getElementById('b-text').innerText = data.q;
+        document.getElementById('b-exp').style.display = 'none';
+        document.getElementById('next-blank').style.display = 'none';
+        const optGrid = document.getElementById('b-options');
+        optGrid.innerHTML = '';
+        data.o.forEach((opt, i) => {
+            const b = document.createElement('button');
+            b.className = 'opt-btn';
+            b.innerText = opt;
+            b.onclick = () => {
+                const btns = optGrid.querySelectorAll('button');
+                btns.forEach(btn => btn.disabled = true);
+                if(i === data.a) { score++; b.classList.add('correct'); }
+                else { b.classList.add('wrong'); btns[data.a].classList.add('correct');
+                       document.getElementById('b-exp').innerHTML = "<b>સમજૂતી:</b> "+data.e;
+                       document.getElementById('b-exp').style.display = 'block'; }
+                document.getElementById('next-blank').style.display = 'block';
+            };
+            optGrid.appendChild(b);
+        });
+    }
+
+    function nextBlank() {
+        currentIdx++;
+        if(currentIdx < blanks.length) loadBlank();
+        else { document.getElementById('blank-section').classList.remove('active'); 
+               document.getElementById('match-section').classList.add('active'); loadMatch(); }
+    }
+
+    function loadMatch() {
+        const list = document.getElementById('matching-list');
+        matchings.forEach((m, i) => {
+            const row = document.createElement('div');
+            row.className = 'matching-row';
+            row.innerHTML = `<span>${m.l}</span><span>→</span><select id="m-${i}">
+                <option value="">પસંદ કરો</option>${m.o.map(o => `<option value="${o}">${o}</option>`).join('')}
+            </select>`;
+            list.appendChild(row);
+        });
+    }
+
+    function showResult() {
+        matchings.forEach((m, i) => { if(document.getElementById(`m-${i}`).value === m.c) score++; });
+        document.getElementById('match-section').classList.remove('active');
+        document.getElementById('result-section').classList.add('active');
+        document.getElementById('final-score').innerText = score + "/39";
+    }
+</script>
+
+</body>
+</html>

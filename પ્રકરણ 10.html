@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>સામાજિક વિજ્ઞાન - પ્રકરણ ૧૦ ડિજિટલ લર્નિંગ</title>
+    <style>
+        :root {
+            --primary: #e65100;
+            --secondary: #fb8c00;
+            --accent: #fff3e0;
+            --success: #2e7d32;
+            --error: #c62828;
+            --bg: #fff8e1;
+        }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--bg); margin: 0; padding: 15px; color: #333; }
+        .container { max-width: 900px; margin: auto; background: #fff; padding: 25px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: 3px solid var(--primary); }
+        .header { text-align: center; margin-bottom: 30px; background: var(--primary); color: white; padding: 20px; border-radius: 15px; }
+        .author { font-size: 1.1em; margin-top: 10px; opacity: 0.9; }
+
+        .info-card { background: var(--accent); border-radius: 15px; padding: 20px; margin-bottom: 20px; border-left: 8px solid var(--secondary); position: relative; }
+        .audio-btn { position: absolute; right: 15px; top: 15px; background: var(--secondary); color: white; border: none; border-radius: 50%; width: 45px; height: 45px; cursor: pointer; font-size: 20px; }
+
+        .section-box { display: none; margin-top: 30px; animation: fadeIn 0.6s ease; }
+        .active { display: block; }
+        .question-text { font-size: 1.3em; font-weight: bold; color: var(--primary); margin-bottom: 20px; }
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        
+        button.opt-btn { padding: 15px; border: 2px solid #ddd; border-radius: 12px; background: #fff; cursor: pointer; transition: 0.3s; font-size: 1.1em; }
+        button.opt-btn:hover { background: var(--accent); border-color: var(--primary); }
+        .correct { background: var(--success) !important; color: white; }
+        .wrong { background: var(--error) !important; color: white; }
+        
+        .nav-btn { margin-top: 25px; padding: 15px; background: var(--primary); color: white; border: none; border-radius: 12px; width: 100%; font-size: 1.2em; cursor: pointer; display: none; }
+
+        .matching-row { display: grid; grid-template-columns: 1fr 0.2fr 1.2fr; gap: 10px; margin-bottom: 12px; align-items: center; }
+        select { padding: 10px; border-radius: 8px; border: 2px solid #ccc; width: 100%; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2 style="margin:0;">પ્રકરણ ૧૦: મૂળભૂત લોકશાહી ભાગ ૧: શાસન</h2>
+        <div class="author">નિર્મિત: હીરેન શર્મા (ડબલ રાષ્ટ્રીય એવોર્ડી શિક્ષક)</div>
+    </div>
+
+    <div id="learning-section">
+        <div class="info-card" id="info1">
+            <button class="audio-btn" onclick="speak('info1')">🔊</button>
+            <h4 style="margin:0 0 10px 0; color:var(--primary);">૧. સરકાર અને તેના સ્તરો</h4>
+            <p>સરકાર દેશના સંચાલન માટે નિર્ણયો લે છે. સરકાર ત્રણ સ્તરે કામ કરે છે: (૧) સ્થાનિક સ્તર (ગામ કે શહેર), (૨) રાજ્ય સ્તર (આખું રાજ્ય જેમ કે ગુજરાત), અને (૩) રાષ્ટ્રીય સ્તર (આખો દેશ). સરકાર કાયદા બનાવે છે અને તેનો અમલ કરાવે છે.</p>
+        </div>
+
+        <div class="info-card" id="info2">
+            <button class="audio-btn" onclick="speak('info2')">🔊</button>
+            <h4 style="margin:0 0 10px 0; color:var(--primary);">૨. લોકશાહી અને સરકારના પ્રકાર</h4>
+            <p>લોકશાહીમાં લોકો મતદાન દ્વારા પોતાના પ્રતિનિધિઓ ચૂંટે છે. સરકારની સત્તાનો સ્ત્રોત લોકો છે. રાજાશાહીમાં નિર્ણય લેવાની સત્તા માત્ર એક રાજા કે રાણી પાસે હોય છે. સામ્યવાદી શાસનમાં સમાનતાના આધારે શાસન વ્યવસ્થા ગોઠવાય છે.</p>
+        </div>
+
+        <button class="nav-btn" style="display:block;" onclick="startQuiz()">ક્વિઝ શરૂ કરો 🚀</button>
+    </div>
+
+    <div id="mcq-section" class="section-box">
+        <h3 style="color:var(--primary);">વિભાગ ૧: MCQ ક્વિઝ (<span id="mcq-count">1</span>/25)</h3>
+        <div class="question-text" id="q-text"></div>
+        <div class="options-grid" id="q-options"></div>
+        <button id="next-mcq" class="nav-btn" onclick="nextQuestion()">આગળ વધો</button>
+    </div>
+
+    <div id="blank-section" class="section-box">
+        <h3 style="color:var(--primary);">વિભાગ ૨: ખાલી જગ્યા (<span id="blank-count">1</span>/10)</h3>
+        <div class="question-text" id="b-text"></div>
+        <div class="options-grid" id="b-options"></div>
+        <button id="next-blank" class="nav-btn" onclick="nextBlank()">આગળ વધો</button>
+    </div>
+
+    <div id="match-section" class="section-box">
+        <h3 style="color:var(--primary);">વિભાગ ૩: જોડકાં જોડો</h3>
+        <div id="matching-list"></div>
+        <button class="nav-btn" style="display:block;" onclick="showResult()">પરિણામ જુઓ 🏁</button>
+    </div>
+
+    <div id="result-section" class="section-box" style="text-align:center;">
+        <h2 style="color:var(--success);">ઉત્તમ પ્રદર્શન!</h2>
+        <div style="font-size:3.5em; font-weight:bold; color:var(--primary);" id="final-score">0</div>
+        <p>વવડી પ્રાથમિક શાળાના ભાવિ નાગરિકો!</p>
+        <button class="nav-btn" style="display:block;" onclick="location.reload()">ફરીથી પ્રયત્ન કરો</button>
+    </div>
+</div>
+
+<script>
+    function speak(id) {
+        const text = document.getElementById(id).querySelector('p').innerText;
+        const speech = new SpeechSynthesisUtterance(text);
+        speech.lang = 'gu-IN';
+        window.speechSynthesis.speak(speech);
+    }
+
+    const mcqs = [
+        { q: "ભારતમાં કયા પ્રકારની શાસન વ્યવસ્થા છે?", o: ["રાજાશાહી", "લોકશાહી", "સામ્યવાદી", "સરમુખત્યારશાહી"], a: 1 },
+        { q: "સરકાર કેટલા સ્તરે કામ કરે છે?", o: ["બે", "ત્રણ", "ચાર", "પાંચ"], a: 1 },
+        { q: "સ્થાનિક સરકાર ક્યાંનું શાસન સંભાળે છે?", o: ["આખા દેશનું", "રાજ્યનું", "ગામ કે શહેરનું", "વિદેશનું"], a: 2 },
+        { q: "લોકશાહીમાં સત્તાનો સ્ત્રોત કોણ છે?", o: ["રાજા", "પ્રમુખ", "લોકો", "લશ્કર"], a: 2 },
+        { q: "ગુજરાત રાજ્યનું સંચાલન કયા સ્તરની સરકાર કરે છે?", o: ["સ્થાનિક", "રાજ્ય", "રાષ્ટ્રીય", "આંતરરાષ્ટ્રીય"], a: 1 },
+        { q: "કયા પ્રકારના શાસનમાં રાજા કે રાણી મુખ્ય હોય છે?", o: ["લોકશાહી", "રાજાશાહી", "સામ્યવાદી", "પ્રજાસત્તાક"], a: 1 },
+        { q: "ચૂંટણી દ્વારા કોને પસંદ કરવામાં આવે છે?", o: ["સરકારી કર્મચારી", "લોકપ્રતિનિધિ", "ન્યાયાધીશ", "ડોક્ટર"], a: 1 },
+        { q: "આપણા દેશમાં કેટલા વર્ષે સામાન્ય ચૂંટણી થાય છે?", o: ["૨ વર્ષે", "૫ વર્ષે", "૧૦ વર્ષે", "૧ વર્ષે"], a: 1 },
+        { q: "દુનિયામાં સૌથી વધુ મતદારો ધરાવતો દેશ કયો છે?", o: ["અમેરિકા", "ચીન", "ભારત", "રશિયા"], a: 2 },
+        { q: "સરકારનું કયું અંગ કાયદા બનાવવાનું કામ કરે છે?", o: ["કારોબારી", "ન્યાયતંત્ર", "ધારાસભા", "પોલીસ"], a: 2 },
+        { q: "સામ્યવાદી શાસનમાં કોને પ્રાધાન્ય આપવામાં આવે છે?", o: ["વ્યક્તિગત સત્તા", "સમાનતા", "વારસાગત સત્તા", "આધ્યાત્મિકતા"], a: 1 },
+        { q: "લોકશાહીના કેટલા પ્રકારો છે?", o: ["એક", "બે", "ત્રણ", "અસંખ્ય"], a: 1 },
+        { q: "રાષ્ટ્રીય સ્તરની સરકારને શું કહેવાય છે?", o: ["કેન્દ્ર સરકાર", "પંચાયત", "નગરપાલિકા", "તાલુકા પંચાયત"], a: 0 },
+        { q: "ન્યાય મેળવવા માટે આપણે ક્યાં જઈએ છીએ?", o: ["ધારાસભા", "અદાલત", "સચિવાલય", "પોલીસ સ્ટેશન"], a: 1 },
+        { q: "લોકશાહીનું જીવંત એકમ કયું છે?", o: ["સંસદ", "ગ્રામ પંચાયત", "નગરપાલિકા", "વિધાનસભા"], a: 1 },
+        { q: "કયા શાસનમાં લોકોની સલાહ લેવામાં આવતી નથી?", o: ["લોકશાહી", "સામ્યવાદી", "રાજાશાહી", "બિનસાંપ્રદાયિક"], a: 2 },
+        { q: "ભારતના બંધારણે કોને મતાધિકાર આપ્યો છે?", o: ["માત્ર ભણેલાને", "માત્ર અમીરને", "૧૮ વર્ષથી મોટી ઉંમરના નાગરિકને", "માત્ર પુરુષોને"], a: 2 },
+        { q: "લોકશાહી એટલે 'લોકોનું, લોકો માટે અને લોકો દ્વારા શાસન' - આ કોણે કહ્યું છે?", o: ["ગાંધીજી", "નેહરુ", "લિન્કન", "આંબેડકર"], a: 2 },
+        { q: "આપણા દેશની રાષ્ટ્રીય સરકાર ક્યાં બેસે છે?", o: ["મુંબઈ", "અમદાવાદ", "નવી દિલ્હી", "કોલકાતા"], a: 2 },
+        { q: "કાયદાનું પાલન ન કરનારને સજા કોણ કરે છે?", o: ["ધારાસભા", "અદાલત", "શાળા", "સમાજ"], a: 1 },
+        { q: "નીચેનામાંથી કયું સરકારનું અંગ નથી?", o: ["ધારાસભા", "કારોબારી", "ન્યાયતંત્ર", "સમાજ મંડળ"], a: 3 },
+        { q: "ચૂંટણી પ્રક્રિયાનું સંચાલન કોણ કરે છે?", o: ["પોલીસ", "ચૂંટણી પંચ", "રાજકીય પક્ષ", "કલેક્ટર"], a: 1 },
+        { q: "લોકશાહીના રક્ષણ માટે શું જરૂરી છે?", o: ["લશ્કર", "જાગૃત મતદારો", "પૈસા", "મોટી બિલ્ડિંગ"], a: 1 },
+        { q: "રાજાશાહીમાં સત્તા કેવી હોય છે?", o: ["ચૂંટાયેલી", "વારસાગત", "સામૂહિક", "બિનવારસી"], a: 1 },
+        { q: "ગામના રસ્તા અને લાઈટની સુવિધા કોણ આપે છે?", o: ["કેન્દ્ર સરકાર", "રાજ્ય સરકાર", "સ્થાનિક સરકાર", "વિદેશી સરકાર"], a: 2 }
+    ];
+
+    const blanks = [
+        { q: "ભારત એક ________ દેશ છે.", o: ["લોકશાહી", "રાજાશાહી"], a: 0 },
+        { q: "સરકાર ________ સ્તરે કામ કરે છે.", o: ["બે", "ત્રણ"], a: 1 },
+        { q: "મતાધિકાર માટે લઘુત્તમ ઉંમર ________ વર્ષ છે.", o: ["૧૫", "૧૮"], a: 1 },
+        { q: "રાષ્ટ્રીય સરકારને ________ સરકાર પણ કહેવાય છે.", o: ["કેન્દ્ર", "રાજ્ય"], a: 0 },
+        { q: "રાજાશાહીમાં ________ અંતિમ નિર્ણય લે છે.", o: ["લોકો", "રાજા"], a: 1 },
+        { q: "લોકશાહીનો પાયો ________ પંચાયત છે.", o: ["ગ્રામ", "જિલ્લા"], a: 0 },
+        { q: "કાયદામાં સુધારો કરવાની સત્તા ________ પાસે છે.", o: ["સરકાર", "ખાનગી સંસ્થા"], a: 0 },
+        { q: "દરેક દેશને સંચાલન માટે ________ ની જરૂર પડે છે.", o: ["સરકાર", "સૈન્ય"], a: 0 },
+        { q: "ભારતમાં ________ ચૂંટણી પદ્ધતિ છે.", o: ["પ્રત્યક્ષ", "પરોક્ષ"], a: 0 },
+        { q: "લોકશાહીના મૂલ્યોનું જતન ________ દ્વારા થાય છે.", o: ["ચૂંટણી", "યુદ્ધ"], a: 0 }
+    ];
+
+    const matchings = [
+        { l: "સ્થાનિક સરકાર", c: "ગામ કે શહેર", o: ["આખો દેશ", "આખું રાજ્ય", "ગામ કે શહેર"] },
+        { l: "રાજ્ય સરકાર", c: "આખું રાજ્ય", o: ["ગામ", "આખું રાજ્ય", "આંતરરાષ્ટ્રીય"] },
+        { l: "રાષ્ટ્રીય સરકાર", c: "આખો દેશ", o: ["આખો દેશ", "તાલુકો", "જિલ્લો"] },
+        { l: "રાજાશાહી", c: "વારસાગત સત્તા", o: ["વારસાગત સત્તા", "ચૂંટણી", "લોકમત"] }
+    ];
+
+    let currentIdx = 0;
+    let score = 0;
+
+    function startQuiz() {
+        document.getElementById('learning-section').style.display = 'none';
+        document.getElementById('mcq-section').classList.add('active');
+        loadMCQ();
+    }
+
+    function loadMCQ() {
+        const data = mcqs[currentIdx];
+        document.getElementById('mcq-count').innerText = currentIdx + 1;
+        document.getElementById('q-text').innerText = data.q;
+        document.getElementById('next-mcq').style.display = 'none';
+        const optGrid = document.getElementById('q-options');
+        optGrid.innerHTML = '';
+        data.o.forEach((opt, i) => {
+            const b = document.createElement('button');
+            b.className = 'opt-btn';
+            b.innerText = opt;
+            b.onclick = () => {
+                const btns = optGrid.querySelectorAll('button');
+                btns.forEach(btn => btn.disabled = true);
+                if(i === data.a) { score++; b.classList.add('correct'); }
+                else { b.classList.add('wrong'); btns[data.a].classList.add('correct'); }
+                document.getElementById('next-mcq').style.display = 'block';
+            };
+            optGrid.appendChild(b);
+        });
+    }
+
+    function nextQuestion() {
+        currentIdx++;
+        if(currentIdx < mcqs.length) loadMCQ();
+        else { currentIdx = 0; document.getElementById('mcq-section').classList.remove('active'); 
+               document.getElementById('blank-section').classList.add('active'); loadBlank(); }
+    }
+
+    function loadBlank() {
+        const data = blanks[currentIdx];
+        document.getElementById('blank-count').innerText = currentIdx + 1;
+        document.getElementById('b-text').innerText = data.q;
+        document.getElementById('next-blank').style.display = 'none';
+        const optGrid = document.getElementById('b-options');
+        optGrid.innerHTML = '';
+        data.o.forEach((opt, i) => {
+            const b = document.createElement('button');
+            b.className = 'opt-btn';
+            b.innerText = opt;
+            b.onclick = () => {
+                const btns = optGrid.querySelectorAll('button');
+                btns.forEach(btn => btn.disabled = true);
+                if(i === data.a) { score++; b.classList.add('correct'); }
+                else { b.classList.add('wrong'); btns[data.a].classList.add('correct'); }
+                document.getElementById('next-blank').style.display = 'block';
+            };
+            optGrid.appendChild(b);
+        });
+    }
+
+    function nextBlank() {
+        currentIdx++;
+        if(currentIdx < blanks.length) loadBlank();
+        else { document.getElementById('blank-section').classList.remove('active'); 
+               document.getElementById('match-section').classList.add('active'); loadMatch(); }
+    }
+
+    function loadMatch() {
+        const list = document.getElementById('matching-list');
+        matchings.forEach((m, i) => {
+            const row = document.createElement('div');
+            row.className = 'matching-row';
+            row.innerHTML = `<span>${m.l}</span><span>→</span><select id="m-${i}">
+                <option value="">પસંદ કરો</option>${m.o.map(o => `<option value="${o}">${o}</option>`).join('')}
+            </select>`;
+            list.appendChild(row);
+        });
+    }
+
+    function showResult() {
+        matchings.forEach((m, i) => { if(document.getElementById(`m-${i}`).value === m.c) score++; });
+        document.getElementById('match-section').classList.remove('active');
+        document.getElementById('result-section').classList.add('active');
+        document.getElementById('final-score').innerText = score + "/39";
+    }
+</script>
+</body>
+</html>

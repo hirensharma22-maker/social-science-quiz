@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>સામાજિક વિજ્ઞાન - ડિજિટલ લર્નિંગ એડિશન</title>
+    <style>
+        :root {
+            --primary: #5e35b1;
+            --secondary: #0288d1;
+            --accent: #ff6f00;
+            --success: #2e7d32;
+            --error: #d32f2f;
+            --bg: #f0f4f8;
+        }
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            background: var(--bg); margin: 0; padding: 15px; color: #333; 
+        }
+        .container { 
+            max-width: 900px; margin: auto; background: #fff; 
+            padding: 25px; border-radius: 25px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+            border: 3px solid var(--primary);
+        }
+        .header { text-align: center; margin-bottom: 30px; background: var(--primary); color: white; padding: 20px; border-radius: 15px; }
+        .author { font-size: 1.1em; margin-top: 10px; opacity: 0.9; }
+
+        /* માહીતી વિભાગ સ્ટાઇલ */
+        .info-card { 
+            background: #fff8e1; border-radius: 15px; padding: 20px; 
+            margin-bottom: 20px; border-left: 8px solid var(--accent);
+            position: relative; animation: slideIn 0.5s ease;
+        }
+        .audio-btn { 
+            position: absolute; right: 15px; top: 15px; 
+            background: var(--accent); color: white; border: none; 
+            border-radius: 50%; width: 45px; height: 45px; 
+            cursor: pointer; font-size: 20px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .audio-btn:hover { transform: scale(1.1); background: #e65100; }
+
+        /* ક્વિઝ સ્ટાઇલ */
+        .section-box { display: none; margin-top: 30px; animation: fadeIn 0.6s ease; }
+        .active { display: block; }
+        .question-text { font-size: 1.3em; font-weight: bold; color: #1a237e; margin-bottom: 20px; }
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        
+        button.opt-btn { 
+            padding: 15px; border: 2px solid #ddd; border-radius: 12px; 
+            background: #fff; cursor: pointer; transition: 0.3s; font-size: 1.1em;
+        }
+        button.opt-btn:hover { background: #e3f2fd; border-color: var(--secondary); }
+        .correct { background: var(--success) !important; color: white; border-color: #1b5e20 !important; }
+        .wrong { background: var(--error) !important; color: white; border-color: #b71c1c !important; }
+        
+        .explanation { 
+            margin-top: 15px; padding: 15px; background: #e1f5fe; 
+            border-radius: 10px; border-left: 5px solid var(--secondary); display: none;
+        }
+
+        .nav-btn { 
+            margin-top: 25px; padding: 15px; background: var(--primary); 
+            color: white; border: none; border-radius: 12px; width: 100%; 
+            font-size: 1.2em; cursor: pointer; display: none;
+        }
+
+        .matching-row { display: grid; grid-template-columns: 1fr 0.2fr 1fr; gap: 10px; margin-bottom: 10px; }
+        select { padding: 10px; border-radius: 8px; border: 2px solid #ccc; width: 100%; }
+
+        #start-quiz-btn { 
+            background: #2e7d32; margin-top: 20px; display: block; 
+            box-shadow: 0 5px 15px rgba(46, 125, 50, 0.3);
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideIn { from { transform: translateX(-20px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        @media (max-width: 600px) { .options-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2 style="margin:0;">પ્રકરણ 1: પૃથ્વી પર સ્થાનોની સ્થિતિ</h2>
+        <div class="author">નિર્મિત: હીરેન શર્મા (ડબલ રાષ્ટ્રીય એવોર્ડી શિક્ષક)</div>
+    </div>
+
+    <div id="learning-section">
+        <h3 style="color:var(--primary); text-align:center;">📖 પાઠનું વાંચન અને સમજૂતી</h3>
+        
+        <div class="info-card" id="text1">
+            <button class="audio-btn" onclick="speak('text1')">🔊</button>
+            <h4 style="margin:0 0 10px 0; color:var(--accent);">૧. અક્ષાંશ અને રેખાંશ</h4>
+            <p>પૃથ્વીના ગોળા પર દોરેલી આડી કાલ્પનિક રેખાઓને અક્ષાંશ કહે છે, જે કુલ ૧૮૧ છે. જ્યારે ઊભી કાલ્પનિક રેખાઓને રેખાંશ કહે છે, જે કુલ ૩૬૦ છે. આ રેખાઓ દ્વારા આપણે પૃથ્વી પર કોઈ પણ સ્થળનું ચોક્કસ સ્થાન જાણી શકીએ છીએ.</p>
+        </div>
+
+        <div class="info-card" id="text2">
+            <button class="audio-btn" onclick="speak('text2')">🔊</button>
+            <h4 style="margin:0 0 10px 0; color:var(--accent);">૨. ગ્રીનિચ અને સમય રેખા</h4>
+            <p>૦° રેખાંશને ગ્રીનિચ રેખા કહે છે, જે ઇંગ્લેન્ડથી પસાર થાય છે અને તે વિશ્વનો સમય નક્કી કરે છે. ૧૮૦° રેખાંશને આંતરરાષ્ટ્રીય દિનાંતર રેખા કહે છે, જેને ઓળંગતા તારીખ અને વાર બદલાય છે. ભારતનો પ્રમાણસમય ૮૨.૫° પૂર્વ રેખાંશ પરથી નક્કી થાય છે.</p>
+        </div>
+
+        <div class="info-card" id="text3">
+            <button class="audio-btn" onclick="speak('text3')">🔊</button>
+            <h4 style="margin:0 0 10px 0; color:var(--accent);">૩. નકશાના અંગો</h4>
+            <p>નકશાના મુખ્ય ત્રણ અંગો છે: દિશા, પ્રમાણમાપ અને રૂઢ સંજ્ઞાઓ. ઉત્તર દિશા જાણવા માટે હોકાયંત્રનો ઉપયોગ થાય છે. નકશો પૃથ્વીની સપાટીના કોઈ ભાગનું કાગળ પરનું આલેખન છે.</p>
+        </div>
+
+        <button id="start-quiz-btn" class="nav-btn" onclick="startQuiz()">ચાલો, હવે ક્વિઝ રમીએ! 🚀</button>
+    </div>
+
+    <div id="mcq-section" class="section-box">
+        <h3 style="color:var(--secondary);">વિભાગ 1: MCQ ક્વિઝ (<span id="mcq-count">1</span>/25)</h3>
+        <div class="question-text" id="q-text"></div>
+        <div class="options-grid" id="q-options"></div>
+        <div class="explanation" id="q-exp"></div>
+        <button id="next-mcq" class="nav-btn" onclick="nextQuestion()">આગળનો પ્રશ્ન</button>
+    </div>
+
+    <div id="blank-section" class="section-box">
+        <h3 style="color:var(--secondary);">વિભાગ 2: ખાલી જગ્યા પૂરો (<span id="blank-count">1</span>/10)</h3>
+        <div class="question-text" id="b-text"></div>
+        <div class="options-grid" id="b-options"></div>
+        <div class="explanation" id="b-exp"></div>
+        <button id="next-blank" class="nav-btn" onclick="nextBlank()">આગળ વધો</button>
+    </div>
+
+    <div id="match-section" class="section-box">
+        <h3 style="color:var(--secondary);">વિભાગ 3: યોગ્ય જોડકાં જોડો</h3>
+        <div id="matching-list"></div>
+        <button id="finish-btn" class="nav-btn" onclick="showResult()" style="display:block;">રિઝલ્ટ જુઓ 🏁</button>
+    </div>
+
+    <div id="result-section" class="section-box" style="text-align:center;">
+        <h2 style="color:var(--success);">અભિનંદન!</h2>
+        <div style="font-size:3em; font-weight:bold; color:var(--primary);" id="final-score">0</div>
+        <p>તમે પ્રવૃત્તિ સફળતાપૂર્વક પૂર્ણ કરી છે.</p>
+        <button class="nav-btn" style="display:block;" onclick="location.reload()">ફરીથી શરૂ કરો</button>
+    </div>
+</div>
+
+<script>
+    // Audio Function
+    function speak(elementId) {
+        const text = document.getElementById(elementId).querySelector('p').innerText;
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'gu-IN'; // Gujarati Language
+        utterance.rate = 0.9;
+        window.speechSynthesis.cancel(); // Stop current speech
+        window.speechSynthesis.speak(utterance);
+    }
+
+    // Quiz Data (Same as provided before)
+    const mcqs = [
+        { q: "પૃથ્વીના ગોળા પર દોરેલી આડી કાલ્પનિક રેખાઓને શું કહેવાય છે?", o: ["રેખાંશ", "અક્ષાંશ", "વિષુવવૃત્ત", "કર્કવૃત્ત"], a: 1, e: "આડી રેખાઓને અક્ષાંશ કહેવાય છે." },
+        { q: "પૃથ્વીના ગોળા પર દોરેલી ઊભી કાલ્પનિક રેખાઓને શું કહેવાય છે?", o: ["અક્ષાંશ", "મકરવૃત્ત", "રેખાંશ", "ગ્રીનિચ"], a: 2, e: "ઊભી રેખાઓને રેખાંશ કહેવાય છે." },
+        { q: "0° અક્ષાંશવૃત્તને કયા નામે ઓળખવામાં આવે છે?", o: ["કર્કવૃત્ત", "મકરવૃત્ત", "વિષુવવૃત્ત", "ગ્રીનિચ"], a: 2, e: "વિષુવવૃત્ત પૃથ્વીના બે સરખા ભાગ કરે છે." },
+        { q: "કઈ રેખા પૃથ્વીને ઉત્તર અને દક્ષિણ એમ બે ગોળાર્ધમાં વહેંચે છે?", o: ["રેખાંશ", "વિષુવવૃત્ત", "મુખ્ય રેખાંશવૃત્ત", "ધ્રુવવૃત્ત"], a: 1, e: "વિષુવવૃત્ત 0° અક્ષાંશ પર છે." },
+        { q: "કુલ અક્ષાંશવૃત્તોની સંખ્યા કેટલી છે?", o: ["181", "360", "90", "100"], a: 0, e: "કુલ 181 અક્ષાંશ છે." },
+        { q: "કુલ રેખાંશવૃત્તોની સંખ્યા કેટલી છે?", o: ["181", "180", "360", "90"], a: 2, e: "કુલ 360 રેખાંશવૃત્તો છે." },
+        { q: "23.5° ઉત્તર અક્ષાંશને શું કહેવાય છે?", o: ["મકરવૃત્ત", "કર્કવૃત્ત", "આર્કટિક વર્તુળ", "એન્ટાર્કટિક વર્તુળ"], a: 1, e: "તેને કર્કવૃત્ત કહેવાય છે." },
+        { q: "23.5° દક્ષિણ અક્ષાંશને શું કહેવાય છે?", o: ["કર્કવૃત્ત", "મકરવૃત્ત", "વિષુવવૃત્ત", "રેખાંશ"], a: 1, e: "તેને મકરવૃત્ત કહેવાય છે." },
+        { q: "0° રેખાંશવૃત્તને કઈ રેખા કહેવામાં આવે છે?", o: ["વિષુવવૃત્ત", "ગ્રીનિચ રેખા", "આંતરરાષ્ટ્રીય દિનાંતર રેખા", "કર્કવૃત્ત"], a: 1, e: "તેને ગ્રીનિચ રેખા કહે છે." },
+        { q: "કયા રેખાંશવૃત્તને ઓળંગતા તારીખ અને વાર બદલાય છે?", o: ["0° રેખાંશ", "180° રેખાંશ", "90° અક્ષાંશ", "23.5° રેખાંશ"], a: 1, e: "180° રેખાંશને દિનાંતર રેખા કહે છે." },
+        { q: "પૃથ્વી પોતાની ધરી પર એક અંશ (1°) ફરતા કેટલી મિનિટ લે છે?", o: ["1 મિનિટ", "4 મિનિટ", "15 મિનિટ", "60 મિનિટ"], a: 1, e: "તે 4 મિનિટ લે છે." },
+        { q: "ભારતનો પ્રમાણસમય કયા રેખાંશ પરથી નક્કી કરવામાં આવ્યો છે?", o: ["80° પૂર્વ", "82.5° પૂર્વ", "82.5° પશ્ચિમ", "0°"], a: 1, e: "82.5° પૂર્વ રેખાંશ." },
+        { q: "બે અક્ષાંશવૃત્તો વચ્ચે આશરે કેટલા કિમીનું અંતર હોય છે?", o: ["100 કિમી", "111 કિમી", "150 કિમી", "120 કિમી"], a: 1, e: "આશરે 111 કિમીનું અંતર હોય છે." },
+        { q: "પૃથ્વીનો આકાર કેવો છે?", o: ["ગોળ", "લંબગોળ", "Geoid", "ચોરસ"], a: 2, e: "પૃથ્વીનો આકાર Geoid છે." },
+        { q: "કયા વૃત્ત પર આખું વર્ષ સૂર્યના કિરણો સીધા પડે છે?", o: ["કર્કવૃત્ત", "મકરવૃત્ત", "વિષુવવૃત્ત", "ધ્રુવ"], a: 2, e: "વિષુવવૃત્ત પર કિરણો સીધા પડે છે." },
+        { q: "આંતરરાષ્ટ્રીય દિનાંતર રેખા કયા મહાસાગરમાંથી પસાર થાય છે?", o: ["એટલાન્ટિક", "હિંદ", "પેસિફિક", "આર્કટિક"], a: 2, e: "પેસિફિક મહાસાગરમાંથી." },
+        { q: "ઉત્તર ધ્રુવ કેટલા અંશ અક્ષાંશ પર આવેલો છે?", o: ["0°", "23.5°", "66.5°", "90°"], a: 3, e: "ઉત્તર ધ્રુવ 90° ઉત્તર પર છે." },
+        { q: "66.5° ઉત્તર અક્ષાંશને શું કહેવાય છે?", o: ["કર્કવૃત્ત", "મકરવૃત્ત", "ઉત્તર ધ્રુવવૃત્ત", "દક્ષિણ ધ્રુવવૃત્ત"], a: 2, e: "તે ઉત્તર ધ્રુવવૃત્ત છે." },
+        { q: "જીપીએસ (GPS) નું પૂરું નામ શું છે?", o: ["Global Positioning System", "General Post System", "Global Point Site", "Great Position System"], a: 0, e: "Global Positioning System." },
+        { q: "ગ્રીનિચ રેખા પૃથ્વીને કયા બે ભાગમાં વહેંચે છે?", o: ["ઉત્તર-દક્ષિણ", "પૂર્વ-પશ્ચિમ", "ઉપર-નીચે", "મધ્ય-છેડે"], a: 1, e: "પૂર્વ અને પશ્ચિમ ગોળાર્ધ." },
+        { q: "કયા અક્ષાંશવૃત્તને 'બૃહદવૃત્ત' કહેવામાં આવે છે?", o: ["કર્કવૃત્ત", "વિષુવવૃત્ત", "મકરવૃત્ત", "આર્કટિક વૃત્ત"], a: 1, e: "વિષુવવૃત્ત સૌથી મોટું વૃત્ત છે." },
+        { q: "પૃથ્વી પર ગરમીના આધારે પાડવામાં આવેલા વિભાગોને શું કહેવાય છે?", o: ["રેખાંશ", "અક્ષાંશ", "કટિબંધો", "ગોળાર્ધ"], a: 2, e: "તેને કટિબંધો કહેવાય છે." },
+        { q: "કયો કટિબંધ સૌથી વધુ ગરમી અનુભવે છે?", o: ["શીત કટિબંધ", "સમશીતોષ્ણ", "ઉષ્ણ કટિબંધ", "ધ્રુવીય"], a: 2, e: "ઉષ્ણ કટિબંધમાં વધુ ગરમી હોય છે." },
+        { q: "180° રેખાંશ રેખા શા માટે વાંકીચૂંકી છે?", o: ["જગ્યા ન હોવાથી", "બે તારીખ ન થાય માટે", "સમુદ્ર હોવાથી", "પર્વતો હોવાથી"], a: 1, e: "જેથી એક જ દેશમાં બે તારીખ ન પડે." },
+        { q: "દક્ષિણ ધ્રુવ કેટલા અંશ પર છે?", o: ["0°", "180°", "90° દક્ષિણ", "66.5° દક્ષિણ"], a: 2, e: "90° દક્ષિણ અક્ષાંશ પર." }
+    ];
+
+    const blanks = [
+        { q: "0° અક્ષાંશવૃત્તને ________ કહેવામાં આવે છે.", o: ["કર્કવૃત્ત", "વિષુવવૃત્ત"], a: 1, e: "તે પૃથ્વીના બે સરખા ભાગ કરે છે." },
+        { q: "પૃથથ્વી પર કુલ ________ રેખાંશવૃત્તો આવેલા છે.", o: ["181", "360"], a: 1, e: "કુલ 360 રેખાંશ છે." },
+        { q: "23.5° ઉત્તર અક્ષાંશને ________ કહેવાય છે.", o: ["કર્કવૃત્ત", "મકરવૃત્ત"], a: 0, e: "ઉત્તર ગોળાર્ધમાં કર્કવૃત્ત હોય છે." },
+        { q: "બે ક્રમિક અક્ષાંશવૃત્તો વચ્ચે આશરે ________ કિમીનું અંતર હોય છે.", o: ["111", "121"], a: 0, e: "111 કિમી." },
+        { q: "________ રેખા ઓળંગતા તારીખ અને વાર બદલાય છે.", o: ["ગ્રીનિચ", "દિનાંતર રેખા"], a: 1, e: "આંતરરાષ્ટ્રીય દિનાંતર રેખા." },
+        { q: "0° રેખાંશવૃત્ત ________ શહેર પરથી પસાર થાય છે.", o: ["લંડન", "ગ્રીનિચ"], a: 1, e: "ઇંગ્લેન્ડનું ગ્રીનિચ શહેર." },
+        { q: "પૃથ્વીને પોતાની ધરી પર 1° ફરતા ________ મિનિટ લાગે છે.", o: ["4", "15"], a: 0, e: "4 મિનિટ લાગે છે." },
+        { q: "ભારતનો પ્રમાણસમય ________ પૂર્વ રેખાંશ પરથી લેવામાં આવ્યો છે.", o: ["82.5°", "90°"], a: 0, e: "82.5° પૂર્વ રેખાંશ." },
+        { q: "વિષુવવૃત્તથી 90° ઉત્તરે આવેલા બિંદુને ________ કહે છે.", o: ["દક્ષિણ ધ્રુવ", "ઉત્તર ધ્રુવ"], a: 1, e: "ઉત્તર ધ્રુવ." },
+        { q: "સૂર્યના કિરણો ________ કટિબંધમાં સીધા પડે છે.", o: ["ઉષ્ણ", "શીત"], a: 0, e: "ઉષ્ણ કટિબંધ." }
+    ];
+
+    const matchings = [
+        { l: "23.5° દક્ષિણ અક્ષાંશ", c: "મકરવૃત્ત", o: ["કર્કવૃત્ત", "મકરવૃત્ત", "ગ્રીનિચ"] },
+        { l: "66.5° ઉત્તર અક્ષાંશ", c: "ઉત્તર ધ્રુવવૃત્ત", o: ["ઉત્તર ધ્રુવવૃત્ત", "વિષુવવૃત્ત", "દક્ષિણ ધ્રુવ"] },
+        { l: "90° દક્ષિણ અક્ષાંશ", c: "દક્ષિણ ધ્રુવ", o: ["દક્ષિણ ધ્રુવ", "ઉત્તર ધ્રુવ", "કર્કવૃત્ત"] },
+        { l: "180° રેખાંશ", c: "દિનાંતર રેખા", o: ["ગ્રીનિચ", "દિનાંતર રેખા", "વિષુવવૃત્ત"] }
+    ];
+
+    let currentIdx = 0;
+    let score = 0;
+
+    function startQuiz() {
+        document.getElementById('learning-section').style.display = 'none';
+        document.getElementById('mcq-section').classList.add('active');
+        loadMCQ();
+    }
+
+    function loadMCQ() {
+        const data = mcqs[currentIdx];
+        document.getElementById('mcq-count').innerText = currentIdx + 1;
+        document.getElementById('q-text').innerText = data.q;
+        document.getElementById('q-exp').style.display = 'none';
+        document.getElementById('next-mcq').style.display = 'none';
+        const optGrid = document.getElementById('q-options');
+        optGrid.innerHTML = '';
+        data.o.forEach((opt, i) => {
+            const b = document.createElement('button');
+            b.className = 'opt-btn';
+            b.innerText = opt;
+            b.onclick = () => {
+                const btns = optGrid.querySelectorAll('button');
+                btns.forEach(btn => btn.disabled = true);
+                if(i === data.a) { score++; b.classList.add('correct'); }
+                else { b.classList.add('wrong'); btns[data.a].classList.add('correct'); 
+                       document.getElementById('q-exp').innerHTML = "<b>સમજૂતી:</b> "+data.e;
+                       document.getElementById('q-exp').style.display = 'block'; }
+                document.getElementById('next-mcq').style.display = 'block';
+            };
+            optGrid.appendChild(b);
+        });
+    }
+
+    function nextQuestion() {
+        currentIdx++;
+        if(currentIdx < mcqs.length) loadMCQ();
+        else { currentIdx = 0; document.getElementById('mcq-section').classList.remove('active'); 
+               document.getElementById('blank-section').classList.add('active'); loadBlank(); }
+    }
+
+    function loadBlank() {
+        const data = blanks[currentIdx];
+        document.getElementById('blank-count').innerText = currentIdx + 1;
+        document.getElementById('b-text').innerText = data.q;
+        document.getElementById('b-exp').style.display = 'none';
+        document.getElementById('next-blank').style.display = 'none';
+        const optGrid = document.getElementById('b-options');
+        optGrid.innerHTML = '';
+        data.o.forEach((opt, i) => {
+            const b = document.createElement('button');
+            b.className = 'opt-btn';
+            b.innerText = opt;
+            b.onclick = () => {
+                const btns = optGrid.querySelectorAll('button');
+                btns.forEach(btn => btn.disabled = true);
+                if(i === data.a) { score++; b.classList.add('correct'); }
+                else { b.classList.add('wrong'); btns[data.a].classList.add('correct');
+                       document.getElementById('b-exp').innerHTML = "<b>સમજૂતી:</b> "+data.e;
+                       document.getElementById('b-exp').style.display = 'block'; }
+                document.getElementById('next-blank').style.display = 'block';
+            };
+            optGrid.appendChild(b);
+        });
+    }
+
+    function nextBlank() {
+        currentIdx++;
+        if(currentIdx < blanks.length) loadBlank();
+        else { document.getElementById('blank-section').classList.remove('active'); 
+               document.getElementById('match-section').classList.add('active'); loadMatch(); }
+    }
+
+    function loadMatch() {
+        const list = document.getElementById('matching-list');
+        matchings.forEach((m, i) => {
+            const row = document.createElement('div');
+            row.className = 'matching-row';
+            row.innerHTML = `<span>${m.l}</span><span>→</span><select id="m-${i}">
+                <option value="">પસંદ કરો</option>${m.o.map(o => `<option value="${o}">${o}</option>`).join('')}
+            </select>`;
+            list.appendChild(row);
+        });
+    }
+
+    function showResult() {
+        matchings.forEach((m, i) => { if(document.getElementById(`m-${i}`).value === m.c) score++; });
+        document.getElementById('match-section').classList.remove('active');
+        document.getElementById('result-section').classList.add('active');
+        document.getElementById('final-score').innerText = score + "/39";
+    }
+
+    // Start with learninghub button visible
+    document.getElementById('start-quiz-btn').style.display = 'block';
+</script>
+
+</body>
+</html>

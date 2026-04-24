@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>સામાજિક વિજ્ઞાન - પ્રકરણ ૧૨ ડિજિટલ લર્નિંગ</title>
+    <style>
+        :root {
+            --primary: #006064;
+            --secondary: #00838f;
+            --accent: #e0f7fa;
+            --success: #2e7d32;
+            --error: #c62828;
+            --bg: #f0f4f8;
+        }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--bg); margin: 0; padding: 15px; color: #333; }
+        .container { max-width: 900px; margin: auto; background: #fff; padding: 25px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: 3px solid var(--primary); }
+        .header { text-align: center; margin-bottom: 30px; background: var(--primary); color: white; padding: 20px; border-radius: 15px; }
+        .author { font-size: 1.1em; margin-top: 10px; opacity: 0.9; }
+
+        .info-card { background: var(--accent); border-radius: 15px; padding: 20px; margin-bottom: 20px; border-left: 8px solid var(--secondary); position: relative; }
+        .audio-btn { position: absolute; right: 15px; top: 15px; background: var(--secondary); color: white; border: none; border-radius: 50%; width: 45px; height: 45px; cursor: pointer; font-size: 20px; }
+
+        .section-box { display: none; margin-top: 30px; animation: fadeIn 0.6s ease; }
+        .active { display: block; }
+        .question-text { font-size: 1.3em; font-weight: bold; color: var(--primary); margin-bottom: 20px; }
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        
+        button.opt-btn { padding: 15px; border: 2px solid #ddd; border-radius: 12px; background: #fff; cursor: pointer; transition: 0.3s; font-size: 1.1em; }
+        button.opt-btn:hover { background: var(--accent); border-color: var(--primary); }
+        .correct { background: var(--success) !important; color: white; }
+        .wrong { background: var(--error) !important; color: white; }
+        
+        .nav-btn { margin-top: 25px; padding: 15px; background: var(--primary); color: white; border: none; border-radius: 12px; width: 100%; font-size: 1.2em; cursor: pointer; display: none; }
+
+        .matching-row { display: grid; grid-template-columns: 1fr 0.2fr 1.2fr; gap: 10px; margin-bottom: 12px; align-items: center; }
+        select { padding: 10px; border-radius: 8px; border: 2px solid #ccc; width: 100%; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2 style="margin:0;">પ્રકરણ ૧૨: શહેરી વિસ્તારમાં સ્થાનિક સરકાર</h2>
+        <div class="author">નિર્મિત: હીરેન શર્મા (ડબલ રાષ્ટ્રીય એવોર્ડી શિક્ષક)</div>
+    </div>
+
+    <div id="learning-section">
+        <div class="info-card" id="info1">
+            <button class="audio-btn" onclick="speak('info1')">🔊</button>
+            <h4 style="margin:0 0 10px 0; color:var(--primary);">૧. શહેરી સ્થાનિક સરકાર</h4>
+            <p>શહેરોમાં વસ્તીના આધારે બે પ્રકારની સ્થાનિક સંસ્થાઓ હોય છે: ૧. નગરપાલિકા (નાના શહેરો માટે) અને ૨. મહાનગરપાલિકા (મોટા શહેરો માટે). અહીં ચૂંટાયેલા સભ્યોને 'કોર્પોરેટર' અથવા 'કાઉન્સિલર' કહેવામાં આવે છે. શહેરી સરકાર રસ્તા, પાણી, સફાઈ અને શિક્ષણ જેવી સુવિધાઓ પૂરી પાડે છે.</p>
+        </div>
+
+        <div class="info-card" id="info2">
+            <button class="audio-btn" onclick="speak('info2')">🔊</button>
+            <h4 style="margin:0 0 10px 0; color:var(--primary);">૨. મુખ્ય હોદ્દેદારો</h4>
+            <p>નગરપાલિકાના વડાને 'પ્રમુખ' અને મહાનગરપાલિકાના વડાને 'મેયર' કહેવામાં આવે છે. વહીવટી વડા તરીકે નગરપાલિકામાં 'ચીફ ઓફિસર' અને મહાનગરપાલિકામાં 'મ્યુનિસિપલ કમિશનર' (IAS કક્ષાના અધિકારી) કાર્ય કરે છે. મેયરની ચૂંટણી અઢી વર્ષ માટે કરવામાં આવે છે.</p>
+        </div>
+
+        <button class="nav-btn" style="display:block;" onclick="startQuiz()">ક્વિઝ શરૂ કરો 🚀</button>
+    </div>
+
+    <div id="mcq-section" class="section-box">
+        <h3 style="color:var(--primary);">વિભાગ ૧: MCQ ક્વિઝ (<span id="mcq-count">1</span>/25)</h3>
+        <div class="question-text" id="q-text"></div>
+        <div class="options-grid" id="q-options"></div>
+        <button id="next-mcq" class="nav-btn" onclick="nextQuestion()">આગળ વધો</button>
+    </div>
+
+    <div id="blank-section" class="section-box">
+        <h3 style="color:var(--primary);">વિભાગ ૨: ખાલી જગ્યા (<span id="blank-count">1</span>/10)</h3>
+        <div class="question-text" id="b-text"></div>
+        <div class="options-grid" id="b-options"></div>
+        <button id="next-blank" class="nav-btn" onclick="nextBlank()">આગળ વધો</button>
+    </div>
+
+    <div id="match-section" class="section-box">
+        <h3 style="color:var(--primary);">વિભાગ ૩: જોડકાં જોડો</h3>
+        <div id="matching-list"></div>
+        <button class="nav-btn" style="display:block;" onclick="showResult()">પરિણામ જુઓ 🏁</button>
+    </div>
+
+    <div id="result-section" class="section-box" style="text-align:center;">
+        <h2 style="color:var(--success);">અદભૂત કાર્ય!</h2>
+        <div style="font-size:3.5em; font-weight:bold; color:var(--primary);" id="final-score">0</div>
+        <p>વવડી પ્રાથમિક શાળાના ભાવિ વહીવટકર્તાઓ!</p>
+        <button class="nav-btn" style="display:block;" onclick="location.reload()">ફરીથી પ્રયત્ન કરો</button>
+    </div>
+</div>
+
+<script>
+    function speak(id) {
+        const text = document.getElementById(id).querySelector('p').innerText;
+        const speech = new SpeechSynthesisUtterance(text);
+        speech.lang = 'gu-IN';
+        window.speechSynthesis.speak(speech);
+    }
+
+    const mcqs = [
+        { q: "શહેરી વિસ્તારમાં સ્થાનિક સ્વરાજ્યની સંસ્થાઓ કેટલી છે?", o: ["એક", "બે", "ત્રણ", "ચાર"], a: 1 },
+        { q: "નગરપાલિકાના વડાને શું કહેવાય છે?", o: ["સરપંચ", "મેયર", "પ્રમુખ", "કમિશનર"], a: 2 },
+        { q: "મહાનગરપાલિકાના વડાને શું કહેવાય છે?", o: ["પ્રમુખ", "મેયર", "સરપંચ", "ધારાસભ્ય"], a: 1 },
+        { q: "શહેરમાં ચૂંટાયેલા સભ્યોને શું કહેવામાં આવે છે?", o: ["મંત્રી", "કોર્પોરેટર", "કર્મચારી", "નાયબ"], a: 1 },
+        { q: "મહાનગરપાલિકાના વહીવટી વડા કોણ હોય છે?", o: ["પ્રમુખ", "મેયર", "મ્યુનિસિપલ કમિશનર", "ચીફ ઓફિસર"], a: 2 },
+        { q: "મેયરની ચૂંટણી કેટલા વર્ષ માટે થાય છે?", o: ["પાંચ વર્ષ", "અઢી વર્ષ", "ત્રણ વર્ષ", "દસ વર્ષ"], a: 1 },
+        { q: "નગરપાલિકામાં વહીવટી વડા તરીકે કોણ કાર્ય કરે છે?", o: ["મેયર", "કલેક્ટર", "ચીફ ઓફિસર", "તલાટી"], a: 2 },
+        { q: "સામાન્ય રીતે કેટલી વસ્તીવાળા શહેરમાં નગરપાલિકા હોય છે?", o: ["૧૫,૦૦૦ થી વધુ", "૨૫,૦૦૦ થી વધુ", "૫,૦૦૦ થી વધુ", "૫૦,૦૦૦ થી વધુ"], a: 1 },
+        { q: "મહાનગરપાલિકામાં કુલ કેટલા સભ્યો (કોર્પોરેટર) હોય છે?", o: ["વસ્તીના ધોરણે", "ફિક્સ ૫૦", "ફિક્સ ૧૦૦", "રાજ્ય સરકાર નક્કી કરે તેટલા"], a: 0 },
+        { q: "શહેરમાં પીવાના પાણીની વ્યવસ્થા કોણ કરે છે?", o: ["ગ્રામ પંચાયત", "સ્થાનિક શહેરી સરકાર", "રેલવે", "પોલીસ"], a: 1 },
+        { q: "કમિશનરની નિમણૂક કોણ કરે છે?", o: ["લોકો", "મેયર", "રાજ્ય સરકાર", "કેન્દ્ર સરકાર"], a: 2 },
+        { q: "નગરપાલિકાના પ્રમુખ પોતાની સત્તા કોને સોંપે છે?", o: ["ઉપપ્રમુખ", "મેયર", "કમિશનર", "તલાટી"], a: 0 },
+        { q: "મહાનગરપાલિકાના કાર્યોમાં કયું કાર્ય આવતું નથી?", o: ["સફાઈ", "શિક્ષણ", "સુરક્ષા (લશ્કર)", "આરોગ્ય"], a: 2 },
+        { q: "શહેરમાં ગટર વ્યવસ્થાનું સંચાલન કોણ કરે છે?", o: ["પોલીસ", "નગરપાલિકા/મહાનગરપાલિકા", "ખેતીવાડી મંડળ", "ટ્રાફિક વિભાગ"], a: 1 },
+        { q: "કોર્પોરેટર બનવા માટે લઘુત્તમ ઉંમર કેટલી હોવી જોઈએ?", o: ["૧૮ વર્ષ", "૨૧ વર્ષ", "૨૫ વર્ષ", "૩૦ વર્ષ"], a: 1 },
+        { q: "મહાનગરપાલિકાના વહીવટ માટે કઈ સમિતિ સૌથી મહત્વની છે?", o: ["કારોબારી સમિતિ (સ્ટેન્ડિંગ કમિટી)", "રમતગમત સમિતિ", "પ્રવાસન સમિતિ", "પુસ્તકાલય સમિતિ"], a: 0 },
+        { q: "ગુજરાતમાં કુલ કેટલી મહાનગરપાલિકાઓ છે?", o: ["૬", "૮", "૧૦", "૧૨"], a: 1 },
+        { q: "શહેરી સુવિધા માટે લોકો કયો કર ભરે છે?", o: ["ખેત વેરો", "ઘરવેરો/પાણીવેરો", "આયાત કર", "કસ્ટમ ડ્યુટી"], a: 1 },
+        { q: "કયા અધિકારી IAS કક્ષાના હોય છે?", o: ["તલાટી", "ચીફ ઓફિસર", "મ્યુનિસિપલ કમિશનર", "સરપંચ"], a: 2 },
+        { q: "નગરપાલિકામાં મહિલા અનામત કેટલી હોય છે?", o: ["૨૫%", "૩૩%", "૫૦%", "૧૦%"], a: 2 },
+        { q: "નગરપાલિકાની ચૂંટણી કેટલા વર્ષે થાય છે?", o: ["૨ વર્ષે", "૫ વર્ષે", "૩ વર્ષે", "૭ વર્ષે"], a: 1 },
+        { q: "શહેરમાં રોડ-રસ્તા અને સ્ટ્રીટ લાઈટની જવાબદારી કોની છે?", o: ["રાજ્ય સરકાર", "કેન્દ્ર સરકાર", "સ્થાનિક શહેરી સંસ્થા", "ખાનગી કંપની"], a: 2 },
+        { q: "ચીફ ઓફિસરની નિમણૂક કોણ કરે છે?", o: ["મેયર", "રાજ્ય સરકાર", "લોકો", "નગરસેવકો"], a: 1 },
+        { q: "શહેરમાં નોંધણી શેની કરવામાં આવે છે?", o: ["જન્મ-મરણ અને લગ્ન", "માત્ર જન્મ", "માત્ર મરણ", "કોઈની નહીં"], a: 0 },
+        { q: "શહેરમાં બાગ-બગીચા બનાવવાનું કાર્ય કોણ કરે છે?", o: ["પોલીસ", "નગરપાલિકા", "રેલવે", "સંસદ"], a: 1 }
+    ];
+
+    const blanks = [
+        { q: "મહાનગરપાલિકાના વડાને ________ કહેવામાં આવે છે.", o: ["મેયર", "પ્રમુખ"], a: 0 },
+        { q: "નગરપાલિકામાં વહીવટી વડા તરીકે ________ હોય છે.", o: ["ચીફ ઓફિસર", "તલાટી"], a: 0 },
+        { q: "શહેરમાં ચૂંટાયેલા સભ્યોને ________ કહે છે.", o: ["કોર્પોરેટર", "સરપંચ"], a: 0 },
+        { q: "ગુજરાતમાં ________ મહાનગરપાલિકાઓ આવેલી છે.", o: ["૮", "૬"], a: 0 },
+        { q: "મેયરની મુદ્દત ________ વર્ષની હોય છે.", o: ["અઢી", "પાંચ"], a: 0 },
+        { q: "નાના શહેરોમાં ________ હોય છે.", o: ["નગરપાલિકા", "મહાનગરપાલિકા"], a: 0 },
+        { q: "મ્યુનિસિપલ કમિશનરની નિમણૂક ________ સરકાર કરે છે.", o: ["રાજ્ય", "સ્થાનિક"], a: 0 },
+        { q: "શહેરી સ્થાનિક સરકાર ________ પર આધારીત હોય છે.", o: ["વસ્તી", "જમીન"], a: 0 },
+        { q: "શહેરમાં મનોરંજન માટે ________ બનાવવામાં આવે છે.", o: ["બાગ-બગીચા", "ખેતરો"], a: 0 },
+        { q: "શહેરનો વહીવટ કરવા માટે ________ સમિતિ મુખ્ય છે.", o: ["કારોબારી", "સાંસ્કૃતિક"], a: 0 }
+    ];
+
+    const matchings = [
+        { l: "નગરપાલિકા વડા", c: "પ્રમુખ", o: ["પ્રમુખ", "મેયર", "તલાટી"] },
+        { l: "મહાનગરપાલિકા વડા", c: "મેયર", o: ["ચીફ ઓફિસર", "મેયર", "કલેક્ટર"] },
+        { l: "નગરપાલિકા વહીવટ", c: "ચીફ ઓફિસર", o: ["ચીફ ઓફિસર", "કમિશનર", "સરપંચ"] },
+        { l: "મહાનગરપાલિકા વહીવટ", c: "કમિશનર", o: ["તલાટી", "DDO", "કમિશનર"] }
+    ];
+
+    let currentIdx = 0;
+    let score = 0;
+
+    function startQuiz() {
+        document.getElementById('learning-section').style.display = 'none';
+        document.getElementById('mcq-section').classList.add('active');
+        loadMCQ();
+    }
+
+    function loadMCQ() {
+        const data = mcqs[currentIdx];
+        document.getElementById('mcq-count').innerText = currentIdx + 1;
+        document.getElementById('q-text').innerText = data.q;
+        document.getElementById('next-mcq').style.display = 'none';
+        const optGrid = document.getElementById('q-options');
+        optGrid.innerHTML = '';
+        data.o.forEach((opt, i) => {
+            const b = document.createElement('button');
+            b.className = 'opt-btn';
+            b.innerText = opt;
+            b.onclick = () => {
+                const btns = optGrid.querySelectorAll('button');
+                btns.forEach(btn => btn.disabled = true);
+                if(i === data.a) { score++; b.classList.add('correct'); }
+                else { b.classList.add('wrong'); btns[data.a].classList.add('correct'); }
+                document.getElementById('next-mcq').style.display = 'block';
+            };
+            optGrid.appendChild(b);
+        });
+    }
+
+    function nextQuestion() {
+        currentIdx++;
+        if(currentIdx < mcqs.length) loadMCQ();
+        else { currentIdx = 0; document.getElementById('mcq-section').classList.remove('active'); 
+               document.getElementById('blank-section').classList.add('active'); loadBlank(); }
+    }
+
+    function loadBlank() {
+        const data = blanks[currentIdx];
+        document.getElementById('blank-count').innerText = currentIdx + 1;
+        document.getElementById('b-text').innerText = data.q;
+        document.getElementById('next-blank').style.display = 'none';
+        const optGrid = document.getElementById('b-options');
+        optGrid.innerHTML = '';
+        data.o.forEach((opt, i) => {
+            const b = document.createElement('button');
+            b.className = 'opt-btn';
+            b.innerText = opt;
+            b.onclick = () => {
+                const btns = optGrid.querySelectorAll('button');
+                btns.forEach(btn => btn.disabled = true);
+                if(i === data.a) { score++; b.classList.add('correct'); }
+                else { b.classList.add('wrong'); btns[data.a].classList.add('correct'); }
+                document.getElementById('next-blank').style.display = 'block';
+            };
+            optGrid.appendChild(b);
+        });
+    }
+
+    function nextBlank() {
+        currentIdx++;
+        if(currentIdx < blanks.length) loadBlank();
+        else { document.getElementById('blank-section').classList.remove('active'); 
+               document.getElementById('match-section').classList.add('active'); loadMatch(); }
+    }
+
+    function loadMatch() {
+        const list = document.getElementById('matching-list');
+        matchings.forEach((m, i) => {
+            const row = document.createElement('div');
+            row.className = 'matching-row';
+            row.innerHTML = `<span>${m.l}</span><span>→</span><select id="m-${i}">
+                <option value="">પસંદ કરો</option>${m.o.map(o => `<option value="${o}">${o}</option>`).join('')}
+            </select>`;
+            list.appendChild(row);
+        });
+    }
+
+    function showResult() {
+        matchings.forEach((m, i) => { if(document.getElementById(`m-${i}`).value === m.c) score++; });
+        document.getElementById('match-section').classList.remove('active');
+        document.getElementById('result-section').classList.add('active');
+        document.getElementById('final-score').innerText = score + "/39";
+    }
+</script>
+</body>
+</html>

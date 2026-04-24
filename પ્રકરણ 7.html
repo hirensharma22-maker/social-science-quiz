@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>સામાજિક વિજ્ઞાન - પ્રકરણ ૭ ડિજિટલ લર્નિંગ</title>
+    <style>
+        :root {
+            --primary: #6a1b9a;
+            --secondary: #9c27b0;
+            --accent: #ffd600;
+            --success: #2e7d32;
+            --error: #c62828;
+            --bg: #f3e5f5;
+        }
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            background: var(--bg); margin: 0; padding: 15px; color: #333; 
+        }
+        .container { 
+            max-width: 900px; margin: auto; background: #fff; 
+            padding: 25px; border-radius: 25px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+            border: 3px solid var(--primary);
+        }
+        .header { text-align: center; margin-bottom: 30px; background: var(--primary); color: white; padding: 20px; border-radius: 15px; }
+        .author { font-size: 1.1em; margin-top: 10px; opacity: 0.9; }
+
+        /* લર્નિંગ સેક્શન */
+        .info-card { 
+            background: #fff9c4; border-radius: 15px; padding: 20px; 
+            margin-bottom: 20px; border-left: 8px solid var(--secondary);
+            position: relative; animation: slideIn 0.5s ease;
+        }
+        .audio-btn { 
+            position: absolute; right: 15px; top: 15px; 
+            background: var(--secondary); color: white; border: none; 
+            border-radius: 50%; width: 45px; height: 45px; 
+            cursor: pointer; font-size: 20px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        /* ક્વિઝ સેક્શન */
+        .section-box { display: none; margin-top: 30px; animation: fadeIn 0.6s ease; }
+        .active { display: block; }
+        .question-text { font-size: 1.3em; font-weight: bold; color: #4a148c; margin-bottom: 20px; }
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        
+        button.opt-btn { 
+            padding: 15px; border: 2px solid #ddd; border-radius: 12px; 
+            background: #fff; cursor: pointer; transition: 0.3s; font-size: 1.1em;
+        }
+        button.opt-btn:hover { background: #f3e5f5; border-color: var(--primary); }
+        .correct { background: var(--success) !important; color: white; border-color: #1b5e20 !important; }
+        .wrong { background: var(--error) !important; color: white; border-color: #b71c1c !important; }
+        
+        .explanation { 
+            margin-top: 15px; padding: 15px; background: #e8f5e9; 
+            border-radius: 10px; border-left: 5px solid var(--success); display: none;
+        }
+
+        .nav-btn { 
+            margin-top: 25px; padding: 15px; background: var(--primary); 
+            color: white; border: none; border-radius: 12px; width: 100%; 
+            font-size: 1.2em; cursor: pointer; display: none;
+        }
+
+        .matching-row { display: grid; grid-template-columns: 1fr 0.2fr 1.2fr; gap: 10px; margin-bottom: 12px; align-items: center; }
+        select { padding: 10px; border-radius: 8px; border: 2px solid #ccc; width: 100%; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideIn { from { transform: translateX(-20px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2 style="margin:0;">પ્રકરણ ૭: ભારતના સાંસ્કૃતિક મૂળ</h2>
+        <div class="author">નિર્મિત: હીરેન શર્મા (ડબલ રાષ્ટ્રીય એવોર્ડી શિક્ષક)</div>
+    </div>
+
+    <div id="learning-section">
+        <h3 style="color:var(--primary); text-align:center;">📖 વૈદિક સાહિત્ય અને સંસ્કૃતિ</h3>
+        
+        <div class="info-card" id="info1">
+            <button class="audio-btn" onclick="speak('info1')">🔊</button>
+            <h4 style="margin:0 0 10px 0; color:var(--primary);">૧. વેદો: જ્ઞાનનો ભંડાર</h4>
+            <p>ભારતીય સંસ્કૃતિના મૂળ વેદોમાં છે. કુલ ચાર વેદો છે: ઋગ્વેદ, યજુર્વેદ, સામવેદ અને અથર્વવેદ. ઋગ્વેદ એ સૌથી પ્રાચીન ગ્રંથ છે, જેમાં ૧૦૨૮ સૂક્તો (પ્રાર્થનાઓ) આવેલી છે.</p>
+        </div>
+
+        <div class="info-card" id="info2">
+            <button class="audio-btn" onclick="speak('info2')">🔊</button>
+            <h4 style="margin:0 0 10px 0; color:var(--primary);">૨. મહાકાવ્યો: રામાયણ અને મહાભારત</h4>
+            <p>રામાયણની રચના વાલ્મીકિ ઋષિએ અને મહાભારતની રચના વેદવ્યાસ મુનિએ કરી હતી. આ મહાકાવ્યો આપણને આદર્શ જીવન, ધર્મ અને નૈતિકતાના પાઠ શીખવે છે. શ્રીમદ્ ભગવદ્ ગીતા એ મહાભારતનો જ એક ભાગ છે.</p>
+        </div>
+
+        <div class="info-card" id="info3">
+            <button class="audio-btn" onclick="speak('info3')">🔊</button>
+            <h4 style="margin:0 0 10px 0; color:var(--primary);">૩. સામાજિક અને રાજકીય જીવન</h4>
+            <p>વૈદિક કાળમાં કુટુંબ એ સમાજનો પાયો હતો. ગામના વડાને 'ગ્રામણી' કહેતા. રાજાને સલાહ આપવા માટે 'સભા' અને 'સમિતિ' જેવી સંસ્થાઓ હતી. સ્ત્રીઓનું સ્થાન સમાજમાં ખૂબ જ આદરણીય હતું.</p>
+        </div>
+
+        <button id="start-btn" class="nav-btn" style="display:block; background:var(--success);" onclick="startQuiz()">ચાલો, ક્વિઝ શરૂ કરીએ! 🚀</button>
+    </div>
+
+    <div id="mcq-section" class="section-box">
+        <h3 style="color:var(--primary);">વિભાગ 1: MCQ ક્વિઝ (<span id="mcq-count">1</span>/25)</h3>
+        <div class="question-text" id="q-text"></div>
+        <div class="options-grid" id="q-options"></div>
+        <div class="explanation" id="q-exp"></div>
+        <button id="next-mcq" class="nav-btn" onclick="nextQuestion()">આગળ વધો</button>
+    </div>
+
+    <div id="blank-section" class="section-box">
+        <h3 style="color:var(--primary);">વિભાગ 2: ખાલી જગ્યા પૂરો (<span id="blank-count">1</span>/10)</h3>
+        <div class="question-text" id="b-text"></div>
+        <div class="options-grid" id="b-options"></div>
+        <div class="explanation" id="b-exp"></div>
+        <button id="next-blank" class="nav-btn" onclick="nextBlank()">આગળ વધો</button>
+    </div>
+
+    <div id="match-section" class="section-box">
+        <h3 style="color:var(--primary);">વિભાગ 3: યોગ્ય જોડકાં જોડો</h3>
+        <div id="matching-list"></div>
+        <button id="finish-btn" class="nav-btn" onclick="showResult()" style="display:block;">પરિણામ જુઓ 🏁</button>
+    </div>
+
+    <div id="result-section" class="section-box" style="text-align:center;">
+        <h2 style="color:var(--success);">અદભૂત દેખાવ!</h2>
+        <div style="font-size:3.5em; font-weight:bold; color:var(--primary);" id="final-score">0</div>
+        <p>વૈદિક સંસ્કૃતિના જ્ઞાનથી તમે સમૃદ્ધ બન્યા છો!</p>
+        <button class="nav-btn" style="display:block;" onclick="location.reload()">ફરીથી પ્રયત્ન કરો</button>
+    </div>
+</div>
+
+<script>
+    function speak(id) {
+        const text = document.getElementById(id).querySelector('p').innerText;
+        const speech = new SpeechSynthesisUtterance(text);
+        speech.lang = 'gu-IN';
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(speech);
+    }
+
+    const mcqs = [
+        { q: "સૌથી પ્રાચીન વેદ કયો છે?", o: ["યજુર્વેદ", "સામવેદ", "ઋગ્વેદ", "અથર્વવેદ"], a: 2, e: "ઋગ્વેદ એ વિશ્વનું સૌથી જૂનું સાહિત્યિક પુસ્તક મનાય છે." },
+        { q: "રામાયણ મહાકાવ્યની રચના કોણે કરી હતી?", o: ["વેદવ્યાસ", "વાલ્મીકિ", "તુલસીદાસ", "કાલિદાસ"], a: 1, e: "આદિકવિ વાલ્મીકિએ સંસ્કૃતમાં રામાયણ લખ્યું હતું." },
+        { q: "વેદોની સંખ્યા કેટલી છે?", o: ["૨", "૪", "૬", "૮"], a: 1, e: "ઋગ્વેદ, યજુર્વેદ, સામવેદ અને અથર્વવેદ એમ ચાર વેદો છે." },
+        { q: "સંગીતની ગંગોત્રી કયા વેદને કહેવામાં આવે છે?", o: ["ઋગ્વેદ", "સામવેદ", "યજુર્વેદ", "અથર્વવેદ"], a: 1, e: "સામવેદમાં મંત્રોના ગાન વિશેની માહિતી છે." },
+        { q: "મહાભારતની રચના કોણે કરી હતી?", o: ["વાલ્મીકિ", "વેદવ્યાસ", "વિશ્વામિત્ર", "વસિષ્ઠ"], a: 1, e: "મહર્ષિ વેદવ્યાસે મહાભારતની રચના કરી હતી." },
+        { q: "ઋગ્વેદમાં કેટલા સૂક્તો (ઋચાઓ) છે?", o: ["૧૦૨૮", "૫૦૦", "૧૧૦૦", "૨૦૦૦"], a: 0, e: "ઋગ્વેદમાં ૧૦૨૮ સૂક્તો અને ૧૦ મંડળો છે." },
+        { q: "ગાયત્રી મંત્ર કયા વેદમાંથી લેવામાં આવ્યો છે?", o: ["સામવેદ", "ઋગ્વેદ", "યજુર્વેદ", "અથર્વવેદ"], a: 1, e: "ગાયત્રી મંત્ર ઋગ્વેદના ત્રીજા મંડળમાં છે." },
+        { q: "યજ્ઞોના મંત્રો અને વિધિઓ કયા વેદમાં છે?", o: ["ઋગ્વેદ", "યજુર્વેદ", "સામવેદ", "અથર્વવેદ"], a: 1, e: "યજુર્વેદ એ યજ્ઞોનો વેદ છે." },
+        { q: "કયા ગ્રંથમાં રોગનિવારણ અને સંસ્કારોની માહિતી છે?", o: ["ઋગ્વેદ", "અથર્વવેદ", "યજુર્વેદ", "સામવેદ"], a: 1, e: "અથર્વવેદમાં જાદુ-ટોણા, ઓષધિઓ અને સંસ્કારોની માહિતી છે." },
+        { q: "સત્યમેવ જયતે કયા ઉપનિષદમાંથી લેવામાં આવ્યું છે?", o: ["કેન", "કઠ", "મુન્ડકોપનિષદ", "પ્રશ્ન"], a: 2, e: "ભારતનું રાષ્ટ્રીય સૂત્ર મુન્ડકોપનિષદમાંથી છે." },
+        { q: "વૈદિક કાળમાં કુટુંબના વડાને શું કહેતા?", o: ["ગ્રામણી", "કુલપ", "ગોપ", "રાજન્ય"], a: 1, e: "કુલ અથવા કુટુંબના વડાને કુલપ કહેવાતા." },
+        { q: "શ્રીમદ્ ભગવદ્ ગીતા કયા મહાકાવ્યનો અંશ છે?", o: ["રામાયણ", "મહાભારત", "પુરાણ", "વેદ"], a: 1, e: "ગીતા એ મહાભારતના ભીષ્મ પર્વનો ભાગ છે." },
+        { q: "આર્યોના પ્રારંભિક જીવનનો મુખ્ય વ્યવસાય કયો હતો?", o: ["ખેતી", "પશુપાલન", "વેપાર", "શિકાર"], a: 1, e: "આર્યો મુખ્યત્વે પશુપાલક હતા." },
+        { q: "ગામના વડાને શું કહેવામાં આવતું?", o: ["સરપંચ", "ગ્રામણી", "મુખી", "પટેલ"], a: 1, e: "વૈદિક કાળમાં ગામના વડા ગ્રામણી તરીકે ઓળખાતા." },
+        { q: "વૈદિક કાળની કઈ સ્ત્રીઓએ ઋચાઓની રચના કરી હતી?", o: ["લોપામુદ્રા", "ઘોષા", "અપાલા", "તમામ"], a: 3, e: "આ તમામ વિદુષી સ્ત્રીઓએ વેદોમાં ફાળો આપ્યો છે." },
+        { q: "રાજાને સલાહ આપતી કઈ સંસ્થામાં સામાન્ય લોકો પણ હતા?", o: ["સભા", "સમિતિ", "ન્યાયમંચ", "પંચાયત"], a: 1, e: "સમિતિ એ મોટી સંસ્થા હતી જેમાં પ્રજાના પ્રતિનિધિઓ હતા." },
+        { q: "કયા વેદમાં આયુર્વેદ વિશે માહિતી મળે છે?", o: ["ઋગ્વેદ", "યજુર્વેદ", "અથર્વવેદ", "સામવેદ"], a: 2, e: "અથર્વવેદમાં ચિકિત્સા પદ્ધતિઓનું વર્ણન છે." },
+        { q: "ઋગ્વેદમાં કઈ નદીનો સૌથી વધુ ઉલ્લેખ છે?", o: ["ગંગા", "યમુના", "સિંધુ", "નર્મદા"], a: 2, e: "સિંધુ નદી આર્યો માટે ખૂબ મહત્વની હતી." },
+        { q: "મહાભારતનું પ્રાચીન નામ શું હતું?", o: ["જય સંહિતા", "ભારત કથા", "કુરુક્ષેત્ર", "વિજય"], a: 0, e: "પ્રારંભમાં મહાભારત 'જય સંહિતા' તરીકે ઓળખાતું." },
+        { q: "આર્યોની ભાષા કઈ હતી?", o: ["હિન્દી", "ગુજરાતી", "સંસ્કૃત", "પ્રાકૃત"], a: 2, e: "વૈદિક સાહિત્ય સંસ્કૃત ભાષામાં લખાયેલું છે." },
+        { q: "દશરાજ્ઞ યુદ્ધ કઈ નદીના કિનારે થયું હતું?", o: ["ગંગા", "પરુષણી (રાવી)", "સરસ્વતી", "સિંધુ"], a: 1, e: "દશ રાજાઓ વચ્ચેનું યુદ્ધ રાવી નદીના કિનારે થયું હતું." },
+        { q: "વૈદિક સાહિત્યમાં 'અઘ્ન્યા' કોને કહેવામાં આવતી?", o: ["સ્ત્રી", "ગાય", "ઘોડો", "નદી"], a: 1, e: "ગાયને ન મારવા યોગ્ય (અઘ્ન્યા) ગણવામાં આવતી." },
+        { q: "ભારતીય તત્વજ્ઞાનના શિખર સમાન ગ્રંથો કયા છે?", o: ["વેદો", "પુરાણો", "ઉપનિષદો", "સ્મૃતિઓ"], a: 2, e: "ઉપનિષદોમાં ગહન ચિંતન જોવા મળે છે." },
+        { q: "ઉપનિષદોની સંખ્યા આશરે કેટલી છે?", o: ["૧૦", "૫૦", "૧૦૮", "૫૦૦"], a: 2, e: "મુખ્ય ઉપનિષદો ૧૦૮ જેટલા છે." },
+        { q: "ઋગ્વેદમાં અગ્નિ દેવતા માટે કેટલી ઋચાઓ છે?", o: ["૧૦૦", "૨૦૦", "૫૦૦", "૫૦"], a: 1, e: "અગ્નિ દેવતા માટે આશરે ૨૦૦ ઋચાઓ છે." }
+    ];
+
+    const blanks = [
+        { q: "ઋગ્વેદ એ વિશ્વનું સૌથી જૂનું ________ સાહિત્ય છે.", o: ["લેખિત", "મૌખિક"], a: 1, e: "વેદો શ્રુતિ સાહિત્ય એટલે કે સાંભળીને યાદ રાખવામાં આવતા." },
+        { q: "સામવેદમાં રૂચાઓના ________ અંગેની વિગતો છે.", o: ["ગાન", "અર્થ"], a: 0, e: "તેથી તેને સંગીતનો વેદ કહે છે." },
+        { q: "રામાયણના રચયિતા ________ ઋષિ છે.", o: ["વાલ્મીકિ", "વેદવ્યાસ"], a: 0, e: "આદિકવિ વાલ્મીકિ." },
+        { q: "ભારતનું રાષ્ટ્રીય સૂત્ર 'સત્યમેવ જયતે' ________ માંથી લેવાયું છે.", o: ["ઋગ્વેદ", "મુન્ડકોપનિષદ"], a: 1, e: "મુન્ડકોપનિષદ." },
+        { q: "કુટુંબના વડાને ________ કહેવામાં આવતા.", o: ["કુલપ", "ગ્રામણી"], a: 0, e: "કુલ એટલે પરિવાર." },
+        { q: "યજ્ઞોના વેદ તરીકે ________ ઓળખાય છે.", o: ["યજુર્વેદ", "સામવેદ"], a: 0, e: "યજ્ઞની વિધિઓ માટે." },
+        { q: "ઋગ્વેદમાં ________ મંડળો આવેલા છે.", o: ["૧૦", "૮"], a: 0, e: "ઋગ્વેદ ૧૦ ભાગોમાં વહેંચાયેલું છે." },
+        { q: "આર્યોની મુખ્ય સંપત્તિ ________ હતી.", o: ["જમીન", "ગાયો"], a: 1, e: "તેઓ પશુપાલક હતા." },
+        { q: "સૌથી મોટું મહાકાવ્ય ________ છે.", o: ["રામાયણ", "મહાભારત"], a: 1, e: "તેમાં ૧ લાખથી વધુ શ્લોકો છે." },
+        { q: "સભામાં અનુભવી અને ________ લોકો બેસતા હતા.", o: ["વડીલો", "બાળકો"], a: 0, e: "તે રાજ્યની ઉપલી સંસ્થા જેવી હતી." }
+    ];
+
+    const matchings = [
+        { l: "ઋગ્વેદ", c: "પ્રાચીન વેદ", o: ["યજ્ઞોનો વેદ", "પ્રાચીન વેદ", "સંગીતનો વેદ"] },
+        { l: "સામવેદ", c: "સંગીતની ગંગોત્રી", o: ["સંગીતની ગંગોત્રી", "આયુર્વેદ", "ગાય પૂજા"] },
+        { l: "યજુર્વેદ", c: "યજ્ઞોની વિધિ", o: ["યુદ્ધની કળા", "યજ્ઞોની વિધિ", "ખેતી"] },
+        { l: "અથર્વવેદ", c: "રોગ અને સંસ્કાર", o: ["બાળકોની રમત", "રોગ અને સંસ્કાર", "પર્વતો"] }
+    ];
+
+    let currentIdx = 0;
+    let score = 0;
+
+    function startQuiz() {
+        document.getElementById('learning-section').style.display = 'none';
+        document.getElementById('mcq-section').classList.add('active');
+        loadMCQ();
+    }
+
+    function loadMCQ() {
+        const data = mcqs[currentIdx];
+        document.getElementById('mcq-count').innerText = currentIdx + 1;
+        document.getElementById('q-text').innerText = data.q;
+        document.getElementById('q-exp').style.display = 'none';
+        document.getElementById('next-mcq').style.display = 'none';
+        const optGrid = document.getElementById('q-options');
+        optGrid.innerHTML = '';
+        data.o.forEach((opt, i) => {
+            const b = document.createElement('button');
+            b.className = 'opt-btn';
+            b.innerText = opt;
+            b.onclick = () => {
+                const btns = optGrid.querySelectorAll('button');
+                btns.forEach(btn => btn.disabled = true);
+                if(i === data.a) { score++; b.classList.add('correct'); }
+                else { b.classList.add('wrong'); btns[data.a].classList.add('correct');
+                       document.getElementById('q-exp').innerHTML = "<b>સમજૂતી:</b> "+data.e;
+                       document.getElementById('q-exp').style.display = 'block'; }
+                document.getElementById('next-mcq').style.display = 'block';
+            };
+            optGrid.appendChild(b);
+        });
+    }
+
+    function nextQuestion() {
+        currentIdx++;
+        if(currentIdx < mcqs.length) loadMCQ();
+        else { currentIdx = 0; document.getElementById('mcq-section').classList.remove('active'); 
+               document.getElementById('blank-section').classList.add('active'); loadBlank(); }
+    }
+
+    function loadBlank() {
+        const data = blanks[currentIdx];
+        document.getElementById('blank-count').innerText = currentIdx + 1;
+        document.getElementById('b-text').innerText = data.q;
+        document.getElementById('b-exp').style.display = 'none';
+        document.getElementById('next-blank').style.display = 'none';
+        const optGrid = document.getElementById('b-options');
+        optGrid.innerHTML = '';
+        data.o.forEach((opt, i) => {
+            const b = document.createElement('button');
+            b.className = 'opt-btn';
+            b.innerText = opt;
+            b.onclick = () => {
+                const btns = optGrid.querySelectorAll('button');
+                btns.forEach(btn => btn.disabled = true);
+                if(i === data.a) { score++; b.classList.add('correct'); }
+                else { b.classList.add('wrong'); btns[data.a].classList.add('correct');
+                       document.getElementById('b-exp').innerHTML = "<b>સમજૂતી:</b> "+data.e;
+                       document.getElementById('b-exp').style.display = 'block'; }
+                document.getElementById('next-blank').style.display = 'block';
+            };
+            optGrid.appendChild(b);
+        });
+    }
+
+    function nextBlank() {
+        currentIdx++;
+        if(currentIdx < blanks.length) loadBlank();
+        else { document.getElementById('blank-section').classList.remove('active'); 
+               document.getElementById('match-section').classList.add('active'); loadMatch(); }
+    }
+
+    function loadMatch() {
+        const list = document.getElementById('matching-list');
+        matchings.forEach((m, i) => {
+            const row = document.createElement('div');
+            row.className = 'matching-row';
+            row.innerHTML = `<span>${m.l}</span><span>→</span><select id="m-${i}">
+                <option value="">પસંદ કરો</option>${m.o.map(o => `<option value="${o}">${o}</option>`).join('')}
+            </select>`;
+            list.appendChild(row);
+        });
+    }
+
+    function showResult() {
+        matchings.forEach((m, i) => { if(document.getElementById(`m-${i}`).value === m.c) score++; });
+        document.getElementById('match-section').classList.remove('active');
+        document.getElementById('result-section').classList.add('active');
+        document.getElementById('final-score').innerText = score + "/39";
+    }
+</script>
+
+</body>
+</html>

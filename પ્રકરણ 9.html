@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>સામાજિક વિજ્ઞાન - પ્રકરણ ૯ ડિજિટલ લર્નિંગ</title>
+    <style>
+        :root {
+            --primary: #1a237e;
+            --secondary: #3949ab;
+            --accent: #00acc1;
+            --success: #388e3c;
+            --error: #d32f2f;
+            --bg: #f1f8e9;
+        }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--bg); margin: 0; padding: 15px; color: #333; }
+        .container { max-width: 900px; margin: auto; background: #fff; padding: 25px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: 2px solid var(--primary); }
+        .header { text-align: center; margin-bottom: 30px; background: var(--primary); color: white; padding: 20px; border-radius: 15px; }
+        .author { font-size: 1.1em; margin-top: 10px; opacity: 0.9; }
+
+        .info-card { background: #e0f2f1; border-radius: 15px; padding: 20px; margin-bottom: 20px; border-left: 8px solid var(--accent); position: relative; }
+        .audio-btn { position: absolute; right: 15px; top: 15px; background: var(--accent); color: white; border: none; border-radius: 50%; width: 45px; height: 45px; cursor: pointer; font-size: 20px; }
+
+        .section-box { display: none; margin-top: 30px; animation: fadeIn 0.6s ease; }
+        .active { display: block; }
+        .question-text { font-size: 1.3em; font-weight: bold; color: var(--primary); margin-bottom: 20px; }
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        
+        button.opt-btn { padding: 15px; border: 2px solid #ddd; border-radius: 12px; background: #fff; cursor: pointer; transition: 0.3s; font-size: 1.1em; }
+        button.opt-btn:hover { background: #e8eaf6; border-color: var(--primary); }
+        .correct { background: var(--success) !important; color: white; }
+        .wrong { background: var(--error) !important; color: white; }
+        
+        .nav-btn { margin-top: 25px; padding: 15px; background: var(--primary); color: white; border: none; border-radius: 12px; width: 100%; font-size: 1.2em; cursor: pointer; display: none; }
+
+        .matching-row { display: grid; grid-template-columns: 1fr 0.2fr 1.2fr; gap: 10px; margin-bottom: 12px; align-items: center; }
+        select { padding: 10px; border-radius: 8px; border: 2px solid #ccc; width: 100%; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2 style="margin:0;">પ્રકરણ ૯: કુટુંબ અને સમુદાય</h2>
+        <div class="author">નિર્મિત: હીરેન શર્મા (ડબલ રાષ્ટ્રીય એવોર્ડી શિક્ષક)</div>
+    </div>
+
+    <div id="learning-section">
+        <div class="info-card" id="info1">
+            <button class="audio-btn" onclick="speak('info1')">🔊</button>
+            <h4 style="margin:0 0 10px 0; color:var(--primary);">૧. કુટુંબના પ્રકારો</h4>
+            <p>સમાજનો સૌથી નાનો એકમ કુટુંબ છે. કુટુંબના મુખ્ય બે પ્રકાર છે: ૧. વિભક્ત કુટુંબ (નાનું કુટુંબ) જેમાં માતા-પિતા અને સંતાનો હોય છે. ૨. સંયુક્ત કુટુંબ (મોટું કુટુંબ) જેમાં દાદા-દાદી, કાકા-કાકી અને પિતરાઈ ભાઈ-બહેનો સાથે રહે છે.</p>
+        </div>
+
+        <div class="info-card" id="info2">
+            <button class="audio-btn" onclick="speak('info2')">🔊</button>
+            <h4 style="margin:0 0 10px 0; color:var(--primary);">૨. સમુદાય અને જીવન</h4>
+            <p>આપણી આસપાસ રહેતા લોકો આપણો સમુદાય બનાવે છે. પડોશ એ આપણો પ્રથમ સમુદાય છે. ગ્રામીણ સમુદાયમાં ખેતી મુખ્ય વ્યવસાય છે, જ્યારે શહેરી સમુદાયમાં ઉદ્યોગો અને સેવાઓ મુખ્ય છે.</p>
+        </div>
+
+        <button class="nav-btn" style="display:block;" onclick="startQuiz()">ક્વિઝ શરૂ કરો 🚀</button>
+    </div>
+
+    <div id="mcq-section" class="section-box">
+        <h3 style="color:var(--primary);">વિભાગ ૧: MCQ ક્વિઝ (<span id="mcq-count">1</span>/25)</h3>
+        <div class="question-text" id="q-text"></div>
+        <div class="options-grid" id="q-options"></div>
+        <button id="next-mcq" class="nav-btn" onclick="nextQuestion()">આગળ વધો</button>
+    </div>
+
+    <div id="blank-section" class="section-box">
+        <h3 style="color:var(--primary);">વિભાગ ૨: ખાલી જગ્યા (<span id="blank-count">1</span>/10)</h3>
+        <div class="question-text" id="b-text"></div>
+        <div class="options-grid" id="b-options"></div>
+        <button id="next-blank" class="nav-btn" onclick="nextBlank()">આગળ વધો</button>
+    </div>
+
+    <div id="match-section" class="section-box">
+        <h3 style="color:var(--primary);">વિભાગ ૩: જોડકાં જોડો</h3>
+        <div id="matching-list"></div>
+        <button class="nav-btn" style="display:block;" onclick="showResult()">પરિણામ જુઓ 🏁</button>
+    </div>
+
+    <div id="result-section" class="section-box" style="text-align:center;">
+        <h2 style="color:var(--success);">ખૂબ સરસ!</h2>
+        <div style="font-size:3.5em; font-weight:bold; color:var(--primary);" id="final-score">0</div>
+        <p>વવડી પ્રાથમિક શાળાના તેજસ્વી વિદ્યાર્થી!</p>
+        <button class="nav-btn" style="display:block;" onclick="location.reload()">ફરીથી પ્રયત્ન કરો</button>
+    </div>
+</div>
+
+<script>
+    function speak(id) {
+        const text = document.getElementById(id).querySelector('p').innerText;
+        const speech = new SpeechSynthesisUtterance(text);
+        speech.lang = 'gu-IN';
+        window.speechSynthesis.speak(speech);
+    }
+
+    const mcqs = [
+        { q: "સમાજનો સૌથી નાનો એકમ કયો છે?", o: ["ગામ", "શહેર", "કુટુંબ", "દેશ"], a: 2 },
+        { q: "કયા કુટુંબમાં દાદા-દાદી સાથે રહે છે?", o: ["વિભક્ત", "સંયુક્ત", "નાનું", "પરદેશી"], a: 1 },
+        { q: "આપણો પ્રથમ સમુદાય કયો છે?", o: ["શાળા", "પડોશ", "બજાર", "કચેરી"], a: 1 },
+        { q: "ગ્રામીણ સમુદાયનો મુખ્ય વ્યવસાય કયો છે?", o: ["ઉદ્યોગ", "નોકરી", "ખેતી", "વેપાર"], a: 2 },
+        { q: "નાના કુટુંબને શું કહેવાય છે?", o: ["વિભક્ત", "સંયુક્ત", "મોટું", "મધ્યમ"], a: 0 },
+        { q: "શહેરી સમુદાયની મુખ્ય લાક્ષણિકતા કઈ છે?", o: ["ખુલ્લા ખેતરો", "ગીચ વસ્તી", "ઓછી સુવિધા", "કાચા રસ્તા"], a: 1 },
+        { q: "કુટુંબના સભ્યો વચ્ચે કયો ભાવ હોય છે?", o: ["દ્વેષ", "પ્રેમ અને આદર", "ઈર્ષ્યા", "ડર"], a: 1 },
+        { q: "બાળક સંસ્કારોનું પ્રથમ શિક્ષણ ક્યાંથી મેળવે છે?", o: ["ટીવી", "મિત્રો", "કુટુંબ", "રમતગમત"], a: 2 },
+        { q: "નીચેનામાંથી કોણ કુટુંબનો સભ્ય નથી?", o: ["માતા", "પિતા", "પડોશી", "ભાઈ"], a: 2 },
+        { q: "કયો તહેવાર સામાજિક એકતા વધારે છે?", o: ["દિવાળી", "ઉત્તરાયણ", "હોળી", "તમામ"], a: 3 },
+        { q: "ગ્રામીણ જીવન કેવું હોય છે?", o: ["દોડધામવાળું", "શાંત અને સાદું", "ખૂબ પ્રદૂષિત", "આધુનિક"], a: 1 },
+        { q: "શહેરોમાં લોકો મનોરંજન માટે ક્યાં જાય છે?", o: ["ખેતર", "સિનેમા/પાર્ક", "પર્વત", "ડેમ"], a: 1 },
+        { q: "કુટુંબમાં નિર્ણય લેવાની જવાબદારી કોની હોય છે?", o: ["વડીલ", "બાળક", "પડોશી", "કોઈની નહીં"], a: 0 },
+        { q: "પડોશી આપણને ક્યારે મદદ કરે છે?", o: ["માત્ર ઉત્સવમાં", "મુશ્કેલીના સમયે", "ક્યારેય નહીં", "માત્ર રજામાં"], a: 1 },
+        { q: "કયા સમુદાયમાં સુવિધાઓ વધુ હોય છે?", o: ["ગામડામાં", "શહેરમાં", "જંગલમાં", "સીમમાં"], a: 1 },
+        { q: "સાંસ્કૃતિક સમુદાય શેના આધારે બને છે?", o: ["ભાષા/ધર્મ", "રૂપિયા", "નોકરી", "ગાડી"], a: 0 },
+        { q: "આપણું ગામ કયા સમુદાયમાં આવે?", o: ["શહેરી", "ગ્રામીણ", "આદિવાસી", "દરિયાઈ"], a: 1 },
+        { q: "કુટુંબમાં કામની વહેંચણી કરવાથી શું થાય?", o: ["કામ વધે", "કામ સરળ બને", "ઝઘડો થાય", "થાક લાગે"], a: 1 },
+        { q: "શાળા કેવો સમુદાય છે?", o: ["શૈક્ષણિક", "ધાર્મિક", "રાજકીય", "આર્થિક"], a: 0 },
+        { q: "ભારત કેવો દેશ છે?", o: ["વિવિધતામાં એકતા", "એક જ ધર્મ", "માત્ર શહેરો", "પછાત"], a: 0 },
+        { q: "પશુપાલન કયા સમુદાયનો ભાગ છે?", o: ["શહેરી", "ગ્રામીણ", "ઔદ્યોગિક", "વિદેશી"], a: 1 },
+        { q: "આદિવાસી સમુદાય ક્યાં જોવા મળે છે?", o: ["જંગલ/ડુંગરાળ વિસ્તાર", "મોટા શહેરો", "દરિયાની વચ્ચે", "માત્ર બજારમાં"], a: 0 },
+        { q: "સમુદાયના કારણે આપણને શું મળે છે?", o: ["એકલાપણું", "રક્ષણ અને સહકાર", "ચિંતા", "નુકસાન"], a: 1 },
+        { q: "કુટુંબમાં કોનો આદર કરવો જોઈએ?", o: ["નાના બાળકોનો", "વડીલોનો", "માત્ર પોતાની જાતનો", "કોઈનો નહીં"], a: 1 },
+        { q: "રવીન્દ્રનાથ ટાગોરે શાની ભાવના આપી છે?", o: ["કુટુંબ ભાવના", "વિશ્વ બંધુત્વ", "દુશ્મની", "સ્વાર્થ"], a: 1 }
+    ];
+
+    const blanks = [
+        { q: "નાના કુટુંબને ________ કુટુંબ કહેવાય છે.", o: ["વિભક્ત", "સંયુક્ત"], a: 0 },
+        { q: "સમાજનો પાયો ________ છે.", o: ["ગામ", "કુટુંબ"], a: 1 },
+        { q: "ગામડાના લોકોનો મુખ્ય વ્યવસાય ________ છે.", o: ["ખેતી", "નોકરી"], a: 0 },
+        { q: "દાદા-દાદી સાથે રહેતા હોય તેને ________ કુટુંબ કહેવાય.", o: ["સંયુક્ત", "વિભક્ત"], a: 0 },
+        { q: "પડોશ એ આપણો ________ સમુદાય છે.", o: ["બીજો", "પ્રથમ"], a: 1 },
+        { q: "શહેરી જીવનમાં ________ વધુ હોય છે.", o: ["પ્રદૂષણ", "શાંતિ"], a: 0 },
+        { q: "બાળક ________ માંથી સંસ્કાર શીખે છે.", o: ["કુટુંબ", "બજાર"], a: 0 },
+        { q: "કુટુંબમાં એકબીજાને ________ કરવી જોઈએ.", o: ["મદદ", "ઈર્ષ્યા"], a: 0 },
+        { q: "ગામડાની હવા ________ હોય છે.", o: ["શુદ્ધ", "અશુદ્ધ"], a: 0 },
+        { q: "સમુદાયમાં રહેવાથી ________ વધે છે.", o: ["એકતા", "એકલાપણું"], a: 0 }
+    ];
+
+    const matchings = [
+        { l: "વિભક્ત કુટુંબ", c: "નાનું કુટુંબ", o: ["નાનું કુટુંબ", "મોટું કુટુંબ", "ગામડાનું કુટુંબ"] },
+        { l: "સંયુક્ત કુટુંબ", c: "દાદા-દાદી સાથે", o: ["માત્ર માતા-પિતા", "દાદા-દાદી સાથે", "એકલવાયું"] },
+        { l: "ગ્રામીણ સમુદાય", c: "ખેતી", o: ["ખેતી", "ઉદ્યોગો", "મોટી હોસ્પિટલ"] },
+        { l: "શહેરી સમુદાય", c: "ગીચ વસ્તી", o: ["ખુલ્લા મેદાન", "ગીચ વસ્તી", "ઓછી સુવિધા"] }
+    ];
+
+    let currentIdx = 0;
+    let score = 0;
+
+    function startQuiz() {
+        document.getElementById('learning-section').style.display = 'none';
+        document.getElementById('mcq-section').classList.add('active');
+        loadMCQ();
+    }
+
+    function loadMCQ() {
+        const data = mcqs[currentIdx];
+        document.getElementById('mcq-count').innerText = currentIdx + 1;
+        document.getElementById('q-text').innerText = data.q;
+        document.getElementById('next-mcq').style.display = 'none';
+        const optGrid = document.getElementById('q-options');
+        optGrid.innerHTML = '';
+        data.o.forEach((opt, i) => {
+            const b = document.createElement('button');
+            b.className = 'opt-btn';
+            b.innerText = opt;
+            b.onclick = () => {
+                const btns = optGrid.querySelectorAll('button');
+                btns.forEach(btn => btn.disabled = true);
+                if(i === data.a) { score++; b.classList.add('correct'); }
+                else { b.classList.add('wrong'); btns[data.a].classList.add('correct'); }
+                document.getElementById('next-mcq').style.display = 'block';
+            };
+            optGrid.appendChild(b);
+        });
+    }
+
+    function nextQuestion() {
+        currentIdx++;
+        if(currentIdx < mcqs.length) loadMCQ();
+        else { currentIdx = 0; document.getElementById('mcq-section').classList.remove('active'); 
+               document.getElementById('blank-section').classList.add('active'); loadBlank(); }
+    }
+
+    function loadBlank() {
+        const data = blanks[currentIdx];
+        document.getElementById('blank-count').innerText = currentIdx + 1;
+        document.getElementById('b-text').innerText = data.q;
+        document.getElementById('next-blank').style.display = 'none';
+        const optGrid = document.getElementById('b-options');
+        optGrid.innerHTML = '';
+        data.o.forEach((opt, i) => {
+            const b = document.createElement('button');
+            b.className = 'opt-btn';
+            b.innerText = opt;
+            b.onclick = () => {
+                const btns = optGrid.querySelectorAll('button');
+                btns.forEach(btn => btn.disabled = true);
+                if(i === data.a) { score++; b.classList.add('correct'); }
+                else { b.classList.add('wrong'); btns[data.a].classList.add('correct'); }
+                document.getElementById('next-blank').style.display = 'block';
+            };
+            optGrid.appendChild(b);
+        });
+    }
+
+    function nextBlank() {
+        currentIdx++;
+        if(currentIdx < blanks.length) loadBlank();
+        else { document.getElementById('blank-section').classList.remove('active'); 
+               document.getElementById('match-section').classList.add('active'); loadMatch(); }
+    }
+
+    function loadMatch() {
+        const list = document.getElementById('matching-list');
+        matchings.forEach((m, i) => {
+            const row = document.createElement('div');
+            row.className = 'matching-row';
+            row.innerHTML = `<span>${m.l}</span><span>→</span><select id="m-${i}">
+                <option value="">પસંદ કરો</option>${m.o.map(o => `<option value="${o}">${o}</option>`).join('')}
+            </select>`;
+            list.appendChild(row);
+        });
+    }
+
+    function showResult() {
+        matchings.forEach((m, i) => { if(document.getElementById(`m-${i}`).value === m.c) score++; });
+        document.getElementById('match-section').classList.remove('active');
+        document.getElementById('result-section').classList.add('active');
+        document.getElementById('final-score').innerText = score + "/39";
+    }
+</script>
+</body>
+</html>

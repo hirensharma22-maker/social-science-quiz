@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>સામાજિક વિજ્ઞાન - પ્રકરણ ૫ ડિજિટલ લર્નિંગ</title>
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --secondary: #66bb6a;
+            --accent: #f9a825;
+            --success: #1b5e20;
+            --error: #b71c1c;
+            --bg: #f1f8e9;
+        }
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            background: var(--bg); margin: 0; padding: 15px; color: #333; 
+        }
+        .container { 
+            max-width: 900px; margin: auto; background: #fff; 
+            padding: 25px; border-radius: 25px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+            border: 3px solid var(--primary);
+        }
+        .header { text-align: center; margin-bottom: 30px; background: var(--primary); color: white; padding: 20px; border-radius: 15px; }
+        .author { font-size: 1.1em; margin-top: 10px; opacity: 0.9; }
+
+        /* લર્નિંગ સેક્શન */
+        .info-card { 
+            background: #e8f5e9; border-radius: 15px; padding: 20px; 
+            margin-bottom: 20px; border-left: 8px solid var(--accent);
+            position: relative; animation: slideIn 0.5s ease;
+        }
+        .audio-btn { 
+            position: absolute; right: 15px; top: 15px; 
+            background: var(--accent); color: white; border: none; 
+            border-radius: 50%; width: 45px; height: 45px; 
+            cursor: pointer; font-size: 20px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        /* ક્વિઝ સેક્શન */
+        .section-box { display: none; margin-top: 30px; animation: fadeIn 0.6s ease; }
+        .active { display: block; }
+        .question-text { font-size: 1.3em; font-weight: bold; color: #1b5e20; margin-bottom: 20px; }
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        
+        button.opt-btn { 
+            padding: 15px; border: 2px solid #ddd; border-radius: 12px; 
+            background: #fff; cursor: pointer; transition: 0.3s; font-size: 1.1em;
+        }
+        button.opt-btn:hover { background: #f1f8e9; border-color: var(--primary); }
+        .correct { background: var(--success) !important; color: white; border-color: #0d310f !important; }
+        .wrong { background: var(--error) !important; color: white; border-color: #7f0000 !important; }
+        
+        .explanation { 
+            margin-top: 15px; padding: 15px; background: #fff9c4; 
+            border-radius: 10px; border-left: 5px solid #fbc02d; display: none;
+        }
+
+        .nav-btn { 
+            margin-top: 25px; padding: 15px; background: var(--primary); 
+            color: white; border: none; border-radius: 12px; width: 100%; 
+            font-size: 1.2em; cursor: pointer; display: none;
+        }
+
+        .matching-row { display: grid; grid-template-columns: 1fr 0.2fr 1.2fr; gap: 10px; margin-bottom: 12px; align-items: center; }
+        select { padding: 10px; border-radius: 8px; border: 2px solid #ccc; width: 100%; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideIn { from { transform: translateX(-20px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2 style="margin:0;">પ્રકરણ ૫: ઇન્ડિયા અર્થાત્ ભારત</h2>
+        <div class="author">નિર્મિત: હીરેન શર્મા (ડબલ રાષ્ટ્રીય એવોર્ડી શિક્ષક)</div>
+    </div>
+
+    <div id="learning-section">
+        <h3 style="color:var(--primary); text-align:center;">🇮🇳 ભારતનું સ્થાન અને નામનો ઇતિહાસ</h3>
+        
+        <div class="info-card" id="info1">
+            <button class="audio-btn" onclick="speak('info1')">🔊</button>
+            <h4 style="margin:0 0 10px 0; color:var(--primary);">૧. દેશના બે નામ: ઇન્ડિયા અને ભારત</h4>
+            <p>આપણા દેશને 'ઇન્ડિયા' અને 'ભારત' એમ બે નામોથી ઓળખવામાં આવે છે. ઇન્ડિયા શબ્દ 'ઇન્ડસ' (Indus) પરથી ઉતરી આવ્યો છે, જેને સંસ્કૃતમાં 'સિંધુ' કહેવાય છે. જ્યારે 'ભારત' નામ ઋગ્વેદના સમયથી પ્રચલિત છે.</p>
+        </div>
+
+        <div class="info-card" id="info2">
+            <button class="audio-btn" onclick="speak('info2')">🔊</button>
+            <h4 style="margin:0 0 10px 0; color:var(--primary);">૨. ભારતનું સ્થાન અને સીમાઓ</h4>
+            <p>ભારત ઉત્તર ગોળાર્ધમાં એશિયા ખંડના દક્ષિણ ભાગમાં આવેલો દેશ છે. ભારતની ઉત્તરે હિમાલય પર્વતમાળા, દક્ષિણે હિંદ મહાસાગર, પૂર્વમાં બંગાળની ખાડી અને પશ્ચિમે અરબ સાગર આવેલો છે.</p>
+        </div>
+
+        <div class="info-card" id="info3">
+            <button class="audio-btn" onclick="speak('info3')">🔊</button>
+            <h4 style="margin:0 0 10px 0; color:var(--primary);">૩. પડોશી દેશો</h4>
+            <p>ભારતની જમીન સીમા સાત પડોશી દેશો સાથે જોડાયેલી છે: પાકિસ્તાન, અફઘાનિસ્તાન, ચીન, નેપાળ, ભૂતાન, બાંગ્લાદેશ અને મ્યાનમાર. શ્રીલંકા અને માલદીવ આપણા દરિયાઈ પડોશી દેશો છે.</p>
+        </div>
+
+        <button id="start-btn" class="nav-btn" style="display:block; background:var(--primary);" onclick="startQuiz()">ચાલો, ક્વિઝ શરૂ કરીએ! 🚀</button>
+    </div>
+
+    <div id="mcq-section" class="section-box">
+        <h3 style="color:var(--primary);">વિભાગ 1: MCQ ક્વિઝ (<span id="mcq-count">1</span>/25)</h3>
+        <div class="question-text" id="q-text"></div>
+        <div class="options-grid" id="q-options"></div>
+        <div class="explanation" id="q-exp"></div>
+        <button id="next-mcq" class="nav-btn" onclick="nextQuestion()">આગળ વધો</button>
+    </div>
+
+    <div id="blank-section" class="section-box">
+        <h3 style="color:var(--primary);">વિભાગ 2: ખાલી જગ્યા પૂરો (<span id="blank-count">1</span>/10)</h3>
+        <div class="question-text" id="b-text"></div>
+        <div class="options-grid" id="b-options"></div>
+        <div class="explanation" id="b-exp"></div>
+        <button id="next-blank" class="nav-btn" onclick="nextBlank()">આગળ વધો</button>
+    </div>
+
+    <div id="match-section" class="section-box">
+        <h3 style="color:var(--primary);">વિભાગ 3: યોગ્ય જોડકાં જોડો</h3>
+        <div id="matching-list"></div>
+        <button id="finish-btn" class="nav-btn" onclick="showResult()" style="display:block;">રિઝલ્ટ જુઓ 🏁</button>
+    </div>
+
+    <div id="result-section" class="section-box" style="text-align:center;">
+        <h2 style="color:var(--primary);">અદભૂત કાર્ય!</h2>
+        <div style="font-size:3.5em; font-weight:bold; color:var(--primary);" id="final-score">0</div>
+        <p>હીરેન સરના વિદ્યાર્થી હોવાનું તમે સાર્થક કર્યું!</p>
+        <button class="nav-btn" style="display:block;" onclick="location.reload()">ફરીથી શીખો</button>
+    </div>
+</div>
+
+<script>
+    function speak(id) {
+        const text = document.getElementById(id).querySelector('p').innerText;
+        const speech = new SpeechSynthesisUtterance(text);
+        speech.lang = 'gu-IN';
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(speech);
+    }
+
+    const mcqs = [
+        { q: "ભારત કયા ખંડમાં આવેલો દેશ છે?", o: ["યુરોપ", "આફ્રિકા", "એશિયા", "ઓસ્ટ્રેલિયા"], a: 2, e: "ભારત દક્ષિણ એશિયામાં આવેલો વિશાળ દેશ છે." },
+        { q: "ઇન્ડિયા શબ્દ કયા મૂળ શબ્દ પરથી ઉતરી આવ્યો છે?", o: ["ભારત", "ઇન્ડસ", "હિન્દુ", "ગંગા"], a: 1, e: "Indus પરથી ઇન્ડિયા શબ્દ બન્યો છે." },
+        { q: "ઇન્ડસને સંસ્કૃતમાં શું કહેવામાં આવે છે?", o: ["નર્મદા", "યમુના", "સિંધુ", "બ્રહ્મપુત્રા"], a: 2, e: "સિંધુ નદીને ગ્રીક લોકો ઇન્ડસ કહેતા હતા." },
+        { q: "ભારતની ઉત્તરે કઈ પર્વતમાળા આવેલી છે?", o: ["અરવલ્લી", "હિમાલય", "સાતપુડા", "વિંધ્યાચલ"], a: 1, e: "હિમાલય ભારતની ઉત્તર સીમાનું રક્ષણ કરે છે." },
+        { q: "ભારતની પૂર્વમાં કયું જળક્ષેત્ર આવેલું છે?", o: ["અરબ સાગર", "બંગાળની ખાડી", "હિંદ મહાસાગર", "ખંભાતનો અખાત"], a: 1, e: "ભારતની પૂર્વે બંગાળની ખાડી આવેલી છે." },
+        { q: "ભારતની પશ્ચિમે કયો પડોશી દેશ આવેલો છે?", o: ["ચીન", "બાંગ્લાદેશ", "પાકિસ્તાન", "ભૂતાન"], a: 2, e: "પાકિસ્તાન ભારતની પશ્ચિમ-ઉત્તર સીમા પર છે." },
+        { q: "વિસ્તારની દ્રષ્ટિએ ભારત વિશ્વમાં કેટલામું સ્થાન ધરાવે છે?", o: ["પ્રથમ", "બીજું", "સાતમું", "દસમું"], a: 2, e: "વિસ્તારમાં ભારત સાતમો મોટો દેશ છે." },
+        { q: "કયું વૃત્ત ભારતની મધ્યમાંથી પસાર થાય છે?", o: ["મકરવૃત્ત", "કર્કવૃત્ત", "વિષુવવૃત્ત", "આર્કટિક વૃત્ત"], a: 1, e: "કર્કવૃત્ત ભારતને બે ભાગમાં વહેંચે છે." },
+        { q: "ભારતની દક્ષિણે કયો મહાસાગર આવેલો છે?", o: ["પેસિફિક", "એટલાન્ટિક", "હિંદ", "આર્કટિક"], a: 2, e: "દક્ષિણમાં વિશાળ હિંદ મહાસાગર છે." },
+        { q: "ઇરાનીઓ સિંધુ નદીને શું કહેતા હતા?", o: ["ઇન્ડસ", "હિન્ડોસ", "સાગર", "રેવા"], a: 1, e: "ઇરાનીઓ 'હિન્ડોસ' તરીકે ઓળખતા હતા." },
+        { q: "ભારતનો કુલ વિસ્તાર આશરે કેટલા લાખ ચો.કિમી છે?", o: ["૨૦", "૩૨.૮", "૫૦", "૧૫"], a: 1, e: "આશરે ૩૨,૮૭,૨૬૩ ચો.કિમી." },
+        { q: "શ્રીલંકા અને ભારત વચ્ચે કઈ સમુદ્રધુની આવેલી છે?", o: ["પાલકની સમુદ્રધુની", "સુએઝ", "પનામા", "ખંભાત"], a: 0, e: "તે ભારત અને શ્રીલંકાને અલગ કરે છે." },
+        { q: "ભારતની સૌથી લાંબી નદી કઈ છે?", o: ["નર્મદા", "ગોદાવરી", "ગંગા", "સાબરમતી"], a: 2, e: "ગંગા ભારતની સૌથી પવિત્ર અને લાંબી નદી છે." },
+        { q: "ભારતનો આકાર કેવો છે?", o: ["ચોરસ", "ગોળ", "ત્રિકોણાકાર (દ્વીપકલ્પ)", "લંબચોરસ"], a: 2, e: "ભારત દક્ષિણે સાંકડો થતો જાય છે." },
+        { q: "ભારતની જમીન સીમા કયા દેશ સાથે સૌથી લાંબી છે?", o: ["પાકિસ્તાન", "ચીન", "બાંગ્લાદેશ", "નેપાળ"], a: 2, e: "બાંગ્લાદેશ સાથે સૌથી લાંબી સીમા છે." },
+        { q: "ભારતમાં હાલ કેટલા રાજ્યો આવેલા છે?", o: ["૨૫", "૨૮", "૨૯", "૩૦"], a: 1, e: "વર્તમાનમાં ભારતમાં ૨૮ રાજ્યો છે." },
+        { q: "ભારતની ઉત્તર-દક્ષિણ લંબાઈ આશરે કેટલી છે?", o: ["૩૨૧૪ કિમી", "૨૯૩૩ કિમી", "૧૫૦૦ કિમી", "૫૦૦૦ કિમી"], a: 0, e: "કાશ્મીરથી કન્યાકુમારી સુધીની લંબાઈ." },
+        { q: "ભારતનો પ્રમાણ સમય કઈ રેખાંશ પરથી નક્કી થાય છે?", o: ["૮૦°", "૮૨.૫° (૮૨° ૩૦')", "૯૦°", "૦°"], a: 1, e: "૮૨.૫° પૂર્વ રેખાંશ." },
+        { q: "લક્ષદ્વીપ ટાપુઓ ક્યાં આવેલા છે?", o: ["બંગાળની ખાડી", "અરબ સાગર", "હિંદ મહાસાગર", "પવન સાગર"], a: 1, e: "ભારતની પશ્ચિમે અરબ સાગરમાં." },
+        { q: "ભારત કેવા પ્રકારની આબોહવા ધરાવતો દેશ છે?", o: ["ઠંડી", "ગરમ", "મોસમી", "સૂકી"], a: 2, e: "ઋતુ પ્રમાણે પવનની દિશા બદલાતી હોવાથી મોસમી આબોહવા." },
+        { q: "નેપાળ ભારતની કઈ દિશાએ આવેલું છે?", o: ["ઉત્તર", "દક્ષિણ", "પશ્ચિમ", "પૂર્વ"], a: 0, e: "હિમાલયની ગોદમાં ઉત્તર દિશાએ." },
+        { q: "ભારતના કયા પડોશી દેશને 'લેન્ડ ઓફ થન્ડર ડ્રેગન' કહે છે?", o: ["ચીન", "ભૂતાન", "મ્યાનમાર", "શ્રીલંકા"], a: 1, e: "ભૂતાનને આ નામથી ઓળખાય છે." },
+        { q: "કયો પ્રદેશ ભારતનો અવિભાજ્ય અંગ 'માથા' સમાન છે?", o: ["ગુજરાત", "કેરળ", "લદ્દાખ અને કાશ્મીર", "આસામ"], a: 2, e: "ભારતનો ઉત્તર ભાગ." },
+        { q: "પ્રાચીન ભારતનો 'ભરત' નામનો સમૂહ કયા વેદમાં ઉલ્લેખિત છે?", o: ["સામવેદ", "ઋગ્વેદ", "યજુર્વેદ", "અથર્વવેદ"], a: 1, e: "ઋગ્વેદમાં ભરત નામના માનવ સમૂહનો ઉલ્લેખ છે." },
+        { q: "ભારતના પશ્ચિમ છેડે કયું રાજ્ય આવેલું છે?", o: ["પશ્ચિમ બંગાળ", "તામિલનાડુ", "ગુજરાત", "અરુણાચલ પ્રદેશ"], a: 2, e: "ગુજરાત ભારતનું પશ્ચિમ છેડાનું રાજ્ય છે." }
+    ];
+
+    const blanks = [
+        { q: "ભારત એશિયા ખંડના ________ ભાગમાં આવેલો છે.", o: ["ઉત્તર", "દક્ષિણ"], a: 1, e: "દક્ષિણ એશિયા." },
+        { q: "ઇન્ડિયા શબ્દ સંસ્કૃત શબ્દ ________ પરથી આવ્યો છે.", o: ["સિંધુ", "હિન્દુ"], a: 0, e: "સિંધુ નદી." },
+        { q: "ભારતની ઉત્તરે ________ પર્વતમાળા છે.", o: ["અરવલ્લી", "હિમાલય"], a: 1, e: "હિમાલય." },
+        { q: "ભારતની પશ્ચિમે ________ સાગર આવેલો છે.", o: ["અરબ", "હિંદ"], a: 0, e: "અરબ સાગર." },
+        { q: "વિસ્તારની દ્રષ્ટિએ ભારત વિશ્વમાં ________ સ્થાન ધરાવે છે.", o: ["સાતમું", "દસમું"], a: 0, e: "સાતમું સ્થાન." },
+        { q: "ભારતની મધ્યમાંથી ________ પસાર થાય છે.", o: ["કર્કવૃત્ત", "મકરવૃત્ત"], a: 0, e: "કર્કવૃત્ત." },
+        { q: "શ્રીલંકા ભારતની ________ દિશામાં છે.", o: ["ઉત્તર", "દક્ષિણ"], a: 1, e: "દક્ષિણમાં ટાપુ દેશ." },
+        { q: "લક્ષદ્વીપ ટાપુઓ ________ સાગરમાં છે.", o: ["અરબ", "બંગાળ"], a: 0, e: "અરબ સાગરમાં." },
+        { q: "ભારતના પડોશી દેશોની સંખ્યા ________ છે.", o: ["૭", "૫"], a: 0, e: "૭ મુખ્ય જમીન પડોશીઓ." },
+        { q: "ઋગ્વેદમાં ________ નામના માનવ સમૂહનો ઉલ્લેખ છે.", o: ["ભરત", "હિન્દુ"], a: 0, e: "તેના પરથી ભારત નામ પડ્યું." }
+    ];
+
+    const matchings = [
+        { l: "ઉત્તર દિશા", c: "હિમાલય", o: ["હિમાલય", "અરબ સાગર", "બંગાળની ખાડી"] },
+        { l: "પશ્ચિમ દિશા", c: "અરબ સાગર", o: ["હિંદ મહાસાગર", "અરબ સાગર", "નેપાળ"] },
+        { l: "પૂર્વ દિશા", c: "બંગાળની ખાડી", o: ["બંગાળની ખાડી", "ભૂતાન", "પાકિસ્તાન"] },
+        { l: "દક્ષિણ દિશા", c: "હિંદ મહાસાગર", o: ["શ્રીલંકા", "હિંદ મહાસાગર", "ચીન"] }
+    ];
+
+    let currentIdx = 0;
+    let score = 0;
+
+    function startQuiz() {
+        document.getElementById('learning-section').style.display = 'none';
+        document.getElementById('mcq-section').classList.add('active');
+        loadMCQ();
+    }
+
+    function loadMCQ() {
+        const data = mcqs[currentIdx];
+        document.getElementById('mcq-count').innerText = currentIdx + 1;
+        document.getElementById('q-text').innerText = data.q;
+        document.getElementById('q-exp').style.display = 'none';
+        document.getElementById('next-mcq').style.display = 'none';
+        const optGrid = document.getElementById('q-options');
+        optGrid.innerHTML = '';
+        data.o.forEach((opt, i) => {
+            const b = document.createElement('button');
+            b.className = 'opt-btn';
+            b.innerText = opt;
+            b.onclick = () => {
+                const btns = optGrid.querySelectorAll('button');
+                btns.forEach(btn => btn.disabled = true);
+                if(i === data.a) { score++; b.classList.add('correct'); }
+                else { b.classList.add('wrong'); btns[data.a].classList.add('correct');
+                       document.getElementById('q-exp').innerHTML = "<b>સમજૂતી:</b> "+data.e;
+                       document.getElementById('q-exp').style.display = 'block'; }
+                document.getElementById('next-mcq').style.display = 'block';
+            };
+            optGrid.appendChild(b);
+        });
+    }
+
+    function nextQuestion() {
+        currentIdx++;
+        if(currentIdx < mcqs.length) loadMCQ();
+        else { currentIdx = 0; document.getElementById('mcq-section').classList.remove('active'); 
+               document.getElementById('blank-section').classList.add('active'); loadBlank(); }
+    }
+
+    function loadBlank() {
+        const data = blanks[currentIdx];
+        document.getElementById('blank-count').innerText = currentIdx + 1;
+        document.getElementById('b-text').innerText = data.q;
+        document.getElementById('b-exp').style.display = 'none';
+        document.getElementById('next-blank').style.display = 'none';
+        const optGrid = document.getElementById('b-options');
+        optGrid.innerHTML = '';
+        data.o.forEach((opt, i) => {
+            const b = document.createElement('button');
+            b.className = 'opt-btn';
+            b.innerText = opt;
+            b.onclick = () => {
+                const btns = optGrid.querySelectorAll('button');
+                btns.forEach(btn => btn.disabled = true);
+                if(i === data.a) { score++; b.classList.add('correct'); }
+                else { b.classList.add('wrong'); btns[data.a].classList.add('correct');
+                       document.getElementById('b-exp').innerHTML = "<b>સમજૂતી:</b> "+data.e;
+                       document.getElementById('b-exp').style.display = 'block'; }
+                document.getElementById('next-blank').style.display = 'block';
+            };
+            optGrid.appendChild(b);
+        });
+    }
+
+    function nextBlank() {
+        currentIdx++;
+        if(currentIdx < blanks.length) loadBlank();
+        else { document.getElementById('blank-section').classList.remove('active'); 
+               document.getElementById('match-section').classList.add('active'); loadMatch(); }
+    }
+
+    function loadMatch() {
+        const list = document.getElementById('matching-list');
+        matchings.forEach((m, i) => {
+            const row = document.createElement('div');
+            row.className = 'matching-row';
+            row.innerHTML = `<span>${m.l}</span><span>→</span><select id="m-${i}">
+                <option value="">પસંદ કરો</option>${m.o.map(o => `<option value="${o}">${o}</option>`).join('')}
+            </select>`;
+            list.appendChild(row);
+        });
+    }
+
+    function showResult() {
+        matchings.forEach((m, i) => { if(document.getElementById(`m-${i}`).value === m.c) score++; });
+        document.getElementById('match-section').classList.remove('active');
+        document.getElementById('result-section').classList.add('active');
+        document.getElementById('final-score').innerText = score + "/39";
+    }
+</script>
+
+</body>
+</html>
